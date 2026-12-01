@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ttf-build v9 2026-11-27 gymleco -->
+<!-- ttf-build v10 2026-12-01 fatloss -->
 <html lang="pt-PT">
 <head>
   <base href="/treino/">
@@ -1171,8 +1171,10 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   const LOG_IDS = new Set([
     "a-run", "a-squat", "a-pulldown", "a-press", "a-rdl", "a-arms", "a-sc",
     "a-pull-w4", "a-press-w4", "a-arms-w4", "a-sc-w4",
+    "a-bike-w4", "a-swing-w4", "a-row-w4m", "a-chest-w4m", "a-rounds-w4",
     "b-run", "b-lunge", "b-press", "b-row", "b-arms", "b-face", "b-deadbug",
     "b-leg-w4", "b-row-w4", "b-arms-w4", "b-sc-w4",
+    "b-bike-w4", "b-wall-w4",
     "c-run", "c-bulgarian", "c-incline", "c-row", "c-arms", "c-lateral", "c-sc",
     "c-hinge-w4", "c-pull-w4", "c-arms-w4", "c-sc-w4",
   ]);
@@ -1834,10 +1836,9 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   },
   "4": {
     "notes": {
-      "a-squat": "Semana 4: este é o teu exercício âncora (prensa a 45°), para comparares cargas. Na semana 3 fizeste 110 kg × 12 nas três rondas. Agora: 110 kg nas duas primeiras rondas e sobe a última para 115–120 kg se as 12 saírem limpas (RPE 7–8). Se a última custar demasiado, fica nos 110 kg e tenta 12 limpas outra vez. No goblet, um haltere com o qual as 12 fiquem em RPE 7.",
-      "b-press": "Semana 4: este é o exercício âncora do Treino B (desenvolvimento com halteres). Na semana 3 fizeste 14 kg × 12 nas três rondas, sem falhar. Como agora são 8–10 repetições, sobe para 16 kg por haltere; se a terceira ronda ficar abaixo das 8, volta aos 14 kg. Na máquina de desenvolvimento, uma carga em que as 8–10 fiquem em RPE 7.",
+      "a-squat": "Semana 4, foco perda de gordura: na semana 3 fizeste 110 kg × 12. Agora, na prensa, usa uma carga com a qual faças 15–20 reps seguidas (por exemplo 70–90 kg). Não voltes aos 110 kg nem tentes 115–120.",
+      "b-press": "Semana 4, foco perda de gordura: na semana 3 fizeste 14 kg × 12. Agora o alvo são 15–20 reps — desce para 8–10 kg (ou o peso com o qual as 15 saiam limpas). Não subas para 16 kg.",
       "c-incline": "Semana 4: este é o exercício âncora do Treino C (supino inclinado com halteres). Ainda não tem registo, por isso é esta semana que fica a carga de referência. No supino plano fizeste 20 kg × 12 nas três rondas; no inclinado começa por 16–18 kg por haltere para 8–10 em RPE 7, e anota a carga.",
-      "a-press-w4": "Referência: no supino com halteres (semana 3) fizeste 20 kg × 12 por mão nas três rondas. Na barra, começa por 45–50 kg no total (barra de 20 kg + discos) para 8–10 em RPE 7 e sobe 2,5 kg de cada lado se sair fácil. Usa os apoios de segurança do rack.",
       "c-hinge-w4": "Referência: na semana 1 fizeste o romeno com 25 kg × 10. Com barra, começa por 40–50 kg no total, costas neutras e anca para trás; só sobes se as 10 saírem com a lombar direita (RPE 7)."
     },
     "mainSets": 3,
@@ -1845,7 +1846,8 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     "drop": [
       "a-cond",
       "b-cond",
-      "c-cond"
+      "c-cond",
+      "b-face"
     ],
     "replace": {
       "a-run": {
@@ -1857,17 +1859,17 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
         "main": {
           "name": "Corrida 1 min / caminhada 1 min",
           "dose": "14 minutos no tapete",
-          "cue": "Este é o teu aquecimento e o bloco de corrida do treino — não faças o remo do separador Aquecimento antes. São 14 minutos no total (5 intervalos de 1/1, não 8, para a sessão caber em 40 minutos com a força). A inclinação de 0–1% imita o ar livre e reduz o impacto. Velocidades de partida para quem está a regressar, cerca de 97 kg: se os joelhos, tornozelos ou o fôlego queixarem, baixa 1 km/h ou troca a corrida por caminhada rápida em inclinação (4–6%). Passo curto, sem bater o calcanhar com força. Não é um sprint — o trabalho deve ficar por RPE 6–7 (ainda controlas a respiração). No registo: anota a velocidade da corrida (km/h) e os minutos totais (deve andar à volta de 14). Se o tapete estiver ocupado ou quiseres variar, na zona funcional com relva podes fazer o mesmo relógio: empurrar ou puxar o trenó no período forte e caminhar de volta no fácil; virar o pneu (1–2 viragens controladas); ou corda de salto no forte e passo no sítio no fácil. Air bike, remo e SkiErg também servem. Isto substitui o tapete, não se acrescenta no fim.",
+          "cue": "Este é o teu aquecimento e o bloco de corrida do treino — começa já aqui. São 14 minutos no total (5 intervalos de 1/1). A tua referência atual é 1 min a 12 km/h e 1 min a 6,5 km/h, inclinação 0–1%. Não é para ir mais depressa: o foco é gasto calórico, RPE 6–7 (ainda controlas a respiração). Se os joelhos ou o fôlego queixarem, baixa 1 km/h na corrida ou troca por caminhada rápida em inclinação (4–6%). Passo curto, sem bater o calcanhar com força. No registo: anota a velocidade da corrida (km/h) e os minutos totais (cerca de 14). Se o tapete estiver ocupado, usa o SkiErg (alternativa do cartão). Na relva podes, em vez disto, fazer o mesmo relógio no trenó, a virar pneus ou à corda — substitui o tapete, não se acrescenta no fim.",
           "protocol": [
-            "0–3 min: caminhada ou trote muito fácil, 5–6,5 km/h, inclinação 0–1%, RPE 3–4.",
-            "5 × (1 min a correr 10–11 km/h, 0–1%, RPE 6–7 / 1 min a caminhar 5–6 km/h, 0%).",
-            "Último 1 min: caminhada fácil, para transitar para o circuito de força."
+            "0–3 min: caminhada ou trote muito fácil, cerca de 6,5 km/h, inclinação 0–1%, RPE 3–4.",
+            "5 × (1 min a correr 12 km/h, 0–1%, RPE 6–7 / 1 min a caminhar 6,5 km/h, 0%).",
+            "Último 1 min: caminhada fácil, para transitar para o circuito."
           ]
         },
         "alt": {
           "name": "O mesmo 1/1 no SkiErg",
           "dose": "14 minutos no SkiErg (se o tapete estiver ocupado)",
-          "cue": "Mesma estrutura de 14 minutos no SkiErg da TTF Maia: 3 min fácil, 5 × (1 min mais forte, RPE 6–7 / 1 min muito fácil), 1 min fácil. Puxadas longas, sem desleixar a postura. Se o SkiErg também estiver ocupado, usa o remo ou a air bike com o mesmo relógio. Na zona funcional com relva podes, em vez disto, fazer o mesmo relógio: empurrar ou puxar o trenó no período forte e caminhar de volta no fácil; virar o pneu (1–2 viragens controladas); ou corda de salto no forte e passo no sítio no fácil. Isto substitui o bloco de cardio, não se acrescenta no fim.",
+          "cue": "Mesma estrutura de 14 minutos no SkiErg: 3 min fácil, 5 × (1 min mais forte, RPE 6–7 / 1 min muito fácil), 1 min fácil. Puxadas longas, sem desleixar a postura. Se o SkiErg também estiver ocupado, usa o remo ou a air bike com o mesmo relógio. Na relva podes, em vez disto, fazer o mesmo relógio no trenó, a virar pneus ou à corda. Isto substitui o bloco de cardio, não se acrescenta no fim.",
           "protocol": [
             "3 min fácil, ritmo de conversa.",
             "5 × (1 min mais forte, RPE 6–7 / 1 min fácil).",
@@ -1876,144 +1878,107 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
           "gif": "ski-erg"
         }
       },
-      "a-pulldown": {
-        "id": "a-pull-w4",
-        "title": "Puxada no rig",
+      "a-squat": {
+        "id": "a-squat",
+        "title": "Posto 2 · Prensa",
         "log": true,
         "circuit": true,
-        "sets": 3,
+        "sets": 1,
+        "logHint": "Anota a carga leve que usaste e as reps por ronda. Não é para subir o peso.",
         "main": {
-          "name": "Pull-up no rig (com ajuda se precisares)",
-          "dose": "3 rondas em circuito · 6–10 repetições, descanso 45–60 s",
-          "cue": "Circuito: faz uma série, descansa 45–60 s e passa ao exercício seguinte. São 3 rondas dos 4 postos (os 3 principais + braços). Pega à largura dos ombros (ou um pouco mais aberta), peito alto, puxa os cotovelos para baixo até o queixo passar a barra, e desce com controlo. A cerca de 97 kg, começa com elástico, com um salto e descida lenta (excêntrico), ou faz só as que saírem bem e completa o resto na alternativa. RPE 7: não é para falhar a última.",
-          "gif": "pull-up",
-          "rest": "45–60 s"
+          "name": "Prensa de pernas, 15–20 reps leves",
+          "dose": "AMRAP 20 min · posto 2 · 15–20 reps, carga leve",
+          "cue": "AMRAP de 20 minutos, 5 postos, nesta ordem: 1) air bike, 2) prensa, 3) swing, 4) remada, 5) chest press. Termina o posto e passa já ao seguinte, sem descanso longo. Cargas leves a moderadas: escolhe um peso com o qual faças 15–20 reps seguidas (RPE 6–7). Não aumentes a carga — se as 15 não saírem, baixa o peso. Na prensa a 45°: 15–20 reps controladas. Na semana 3 fizeste 110 kg × 12; agora baixa a carga para um peso com o qual as 15–20 saiam sem falhar (por exemplo 70–90 kg). Não voltes aos 110 kg nem tentes 115–120. Pés à largura dos ombros, desce até cerca de 90 graus, não bloqueies os joelhos com um estalo.",
+          "gif": "leg-press",
+          "rest": "passa já ao posto seguinte"
         },
         "alt": {
-          "name": "Chin-up / pull-up na máquina assistida",
-          "dose": "3 rondas em circuito · 6–10 repetições, descanso 45–60 s",
-          "cue": "Circuito: faz uma série, descansa 45–60 s e passa ao exercício seguinte. São 3 rondas dos 4 postos (os 3 principais + braços). Na máquina Gymleco de chin-up / mergulhos assistidos: joelhos no apoio, escolhe uma assistência que te deixe fazer 6–10 reps em RPE 7 (ainda conseguias 2 ou 3). Puxa até o queixo passar a barra, desce com controlo até os braços quase estendidos. Mais peso na assistência = mais fácil. Se a máquina estiver ocupada, usa elástico no rig ou a remada alta com discos.",
-          "gif": "assisted-pull-up",
-          "rest": "45–60 s"
+          "name": "Agachamento goblet, 15–20 reps leves",
+          "dose": "AMRAP 20 min · posto 2 · 15–20 reps, carga leve",
+          "cue": "AMRAP de 20 minutos, 5 postos, nesta ordem: 1) air bike, 2) prensa, 3) swing, 4) remada, 5) chest press. Termina o posto e passa já ao seguinte, sem descanso longo. Cargas leves a moderadas: escolhe um peso com o qual faças 15–20 reps seguidas (RPE 6–7). Não aumentes a carga — se as 15 não saírem, baixa o peso. Goblet: um haltere com o qual faças 15–20 reps em RPE 6–7, peito alto, calcanhares no chão. Não aumentes o peso só porque as 15 saíram fáceis — o objetivo é volume, não carga.",
+          "gif": "goblet",
+          "rest": "passa já ao posto seguinte"
+        }
+      },
+      "a-pulldown": {
+        "id": "a-swing-w4",
+        "title": "Posto 3 · Swing",
+        "log": true,
+        "circuit": true,
+        "sets": 1,
+        "logHint": "Anota o peso do kettlebell e as reps por ronda.",
+        "main": {
+          "name": "Swing com kettlebell, 12–15 reps",
+          "dose": "AMRAP 20 min · posto 3 · 12–15 swings",
+          "cue": "AMRAP de 20 minutos, 5 postos, nesta ordem: 1) air bike, 2) prensa, 3) swing, 4) remada, 5) chest press. Termina o posto e passa já ao seguinte, sem descanso longo. Cargas leves a moderadas: escolhe um peso com o qual faças 15–20 reps seguidas (RPE 6–7). Não aumentes a carga — se as 15 não saírem, baixa o peso. Swing russo (até à altura dos ombros): o impulso nasce na anca, não nos braços. Escolhe um kettlebell que te deixe fazer 12–15 reps seguidas com boa forma. Se não houver KBs, usa a alternativa (wall ball).",
+          "gif": "kb-swing",
+          "rest": "passa já ao posto seguinte"
+        },
+        "alt": {
+          "name": "Wall ball, 10–12 reps",
+          "dose": "AMRAP 20 min · posto 3 · 10–12 wall balls",
+          "cue": "AMRAP de 20 minutos, 5 postos, nesta ordem: 1) air bike, 2) prensa, 3) swing, 4) remada, 5) chest press. Termina o posto e passa já ao seguinte, sem descanso longo. Cargas leves a moderadas: escolhe um peso com o qual faças 15–20 reps seguidas (RPE 6–7). Não aumentes a carga — se as 15 não saírem, baixa o peso. Bola leve a moderada, agacha e lança ao alvo, apanha e desce outra vez. Se o ombro protestar, reduz a bola ou volta ao swing.",
+          "gif": "wall-ball",
+          "rest": "passa já ao posto seguinte"
         }
       },
       "a-press": {
-        "id": "a-press-w4",
-        "title": "Supino no rack",
+        "id": "a-row-w4m",
+        "title": "Posto 4 · Remada",
         "log": true,
         "circuit": true,
-        "sets": 3,
+        "sets": 1,
+        "logHint": "Anota a carga leve e as reps por ronda. Se não fizeres 15 seguidas, baixa o peso.",
         "main": {
-          "name": "Supino com barra no rack",
-          "dose": "3 rondas em circuito · 8–10 repetições, descanso 45–60 s",
-          "cue": "Circuito: faz uma série, descansa 45–60 s e passa ao exercício seguinte. São 3 rondas dos 4 postos (os 3 principais + braços). Usa um dos 4–5 racks com plataforma de madeira. Mete os pins de segurança à altura do peito. Omoplatas juntas, pés no chão, barra à largura dos ombros. Desce com controlo até ao peito e empurra sem bater. Carga conservadora nesta primeira vez no circuito — RPE 7, ainda conseguias 2 ou 3 reps. Se o rack estiver ocupado, usa a alternativa.",
-          "gif": "bb-bench",
-          "rest": "45–60 s"
+          "name": "Remada sentado na polia, 15–20 reps leves",
+          "dose": "AMRAP 20 min · posto 4 · 15–20 reps, carga leve",
+          "cue": "AMRAP de 20 minutos, 5 postos, nesta ordem: 1) air bike, 2) prensa, 3) swing, 4) remada, 5) chest press. Termina o posto e passa já ao seguinte, sem descanso longo. Cargas leves a moderadas: escolhe um peso com o qual faças 15–20 reps seguidas (RPE 6–7). Não aumentes a carga — se as 15 não saírem, baixa o peso. Na polia ou no cabo cruzado: peito alto, puxa o triângulo ou a barra até ao tronco, aperta as omoplatas e volta devagar. Carga com a qual faças 15–20 reps seguidas. Se a polia estiver ocupada, usa a remada sentado de pinos (Gymleco 310) ou a remada baixa de discos, sempre leve.",
+          "gif": "seated-cable-row",
+          "rest": "passa já ao posto seguinte"
         },
         "alt": {
-          "name": "Supino inclinado na máquina de discos",
-          "dose": "3 rondas em circuito · 8–10 repetições, descanso 45–60 s",
-          "cue": "Circuito: faz uma série, descansa 45–60 s e passa ao exercício seguinte. São 3 rondas dos 4 postos (os 3 principais + braços). Máquina de discos inclinada: pegas à altura da parte alta do peito, empurra em linha, ombros baixos. Se estiver ocupada, faz supino com halteres num banco regulável.",
-          "gif": "lever-incline-press",
-          "rest": "45–60 s"
+          "name": "Remada sentado na máquina de pinos, 15–20 reps leves",
+          "dose": "AMRAP 20 min · posto 4 · 15–20 reps, carga leve",
+          "cue": "AMRAP de 20 minutos, 5 postos, nesta ordem: 1) air bike, 2) prensa, 3) swing, 4) remada, 5) chest press. Termina o posto e passa já ao seguinte, sem descanso longo. Cargas leves a moderadas: escolhe um peso com o qual faças 15–20 reps seguidas (RPE 6–7). Não aumentes a carga — se as 15 não saírem, baixa o peso. Máquina Gymleco 310 (ou a remada baixa de discos): mesma regra de 15–20 reps leves, sem puxar com um balanceio do tronco.",
+          "gif": "seated-row-machine",
+          "rest": "passa já ao posto seguinte"
         }
       },
       "a-arms": {
-        "id": "a-arms-w4",
-        "title": "Bíceps e tríceps (superset)",
+        "id": "a-chest-w4m",
+        "title": "Posto 5 · Chest press",
         "log": true,
-        "logKind": "superset",
         "circuit": true,
-        "sets": 3,
+        "sets": 1,
+        "logHint": "Anota a carga leve e as reps por ronda. Não é para subir o peso.",
         "main": {
-          "name": "Curl na polia baixa (cabo cruzado) e extensão com corda por cima da cabeça",
-          "dose": "3 rondas em circuito · 10–12 de cada, RPE 7, descanso 45–60 s no fim do par",
-          "cue": "Circuito: este é o 4.º posto de cada ronda (os dois exercícios seguidos). Descansa 45–60 s só no fim do par. Três rondas no total. No cabo cruzado ou numa polia: curl com a polia baixa, de frente ou de costas para a máquina, cotovelos fixos. Depois, quase sem pausa, extensão de tríceps com corda por cima da cabeça (de costas para a polia, cotovelos junto à cabeça). RPE 7.",
-          "gif": "cable-curl",
-          "gifs": [
-            {
-              "key": "cable-curl",
-              "label": "Curl na polia baixa"
-            },
-            {
-              "key": "rope-oh-extension",
-              "label": "Extensão com corda por cima da cabeça"
-            }
-          ],
-          "logLabels": [
-            "Curl",
-            "Extensão"
-          ]
+          "name": "Chest press na máquina, 15–20 reps leves",
+          "dose": "AMRAP 20 min · posto 5 · 15–20 reps, carga leve",
+          "cue": "AMRAP de 20 minutos, 5 postos, nesta ordem: 1) air bike, 2) prensa, 3) swing, 4) remada, 5) chest press. Termina o posto e passa já ao seguinte, sem descanso longo. Cargas leves a moderadas: escolhe um peso com o qual faças 15–20 reps seguidas (RPE 6–7). Não aumentes a carga — se as 15 não saírem, baixa o peso. Chest press Gymleco (319, de pinos) ou o press sentado de discos no Glute Corner: pegas à altura do peito, ombros baixos, 15–20 reps seguidas. No fim do posto começa logo outra ronda na air bike. Se a máquina estiver ocupada, usa o inclinado de pinos (316) ou a alternativa.",
+          "gif": "chest-machine",
+          "rest": "volta à air bike (nova ronda)"
         },
         "alt": {
-          "name": "Curl na máquina preacher e tríceps na máquina de mergulhos",
-          "dose": "3 rondas em circuito · 10–12 de cada, RPE 7, descanso 45–60 s no fim do par",
-          "cue": "Circuito: 4.º posto, os dois exercícios seguidos. Pausa só no fim do par. Curl na máquina preacher Gymleco (de pinos): peito no apoio, cotovelos fixos, sobe sem arquear as costas. Se estiver ocupada, usa a preacher de discos Nautilus no Glute Corner. Depois, tríceps na máquina de mergulhos / triceps press: empurra até quase estender, sem bater no topo. Anota as duas cargas (curl / tríceps).",
-          "gif": "preacher-curl",
-          "gifs": [
-            {
-              "key": "preacher-curl",
-              "label": "Curl na máquina preacher"
-            },
-            {
-              "key": "dip-machine",
-              "label": "Tríceps na máquina de mergulhos"
-            }
-          ],
-          "logLabels": [
-            "Curl",
-            "Tríceps"
-          ]
+          "name": "Supino inclinado na máquina de pinos, 15–20 reps leves",
+          "dose": "AMRAP 20 min · posto 5 · 15–20 reps, carga leve",
+          "cue": "AMRAP de 20 minutos, 5 postos, nesta ordem: 1) air bike, 2) prensa, 3) swing, 4) remada, 5) chest press. Termina o posto e passa já ao seguinte, sem descanso longo. Cargas leves a moderadas: escolhe um peso com o qual faças 15–20 reps seguidas (RPE 6–7). Não aumentes a carga — se as 15 não saírem, baixa o peso. Inclinado Gymleco 316 (ou com halteres leves): 15–20 reps em RPE 6–7. Depois volta à air bike para a ronda seguinte.",
+          "gif": "lever-incline-press",
+          "rest": "volta à air bike (nova ronda)"
         }
       },
       "a-sc": {
-        "id": "a-sc-w4",
-        "title": "Ombro e core (superset, opcional)",
+        "id": "a-rounds-w4",
+        "title": "Marcador do circuito",
         "log": true,
-        "logKind": "superset",
-        "optional": true,
-        "sets": 2,
+        "logKind": "marker",
+        "sets": 1,
+        "repsLabel": "Rondas completas",
+        "logTitle": "Marcador: rondas do AMRAP",
+        "logHint": "No fim dos 20 minutos, anota quantas rondas completas fizeste (e as reps a mais, se quiseres, nas notas mentais). 5 rondas já é um bom trabalho neste primeiro dia. O objetivo da próxima vez é repetir ou fazer mais uma ronda com a mesma carga leve, não subir os pesos.",
         "main": {
-          "name": "Puxada à face no cabo cruzado e Pallof press",
-          "dose": "2 séries de 12–15 face pull e 10 Pallof por lado",
-          "cue": "Só se ainda tiveres tempo no fim do circuito (é opcional). Corda no cabo cruzado à altura da cara: puxa à face, cotovelos altos, roda as mãos no final, carga leve. Depois Pallof press semi-ajoelhado na outra polia, 2 s de pausa sem deixar o tronco rodar.",
-          "gif": "face-pull",
-          "gifs": [
-            {
-              "key": "face-pull",
-              "label": "Puxada à face"
-            },
-            {
-              "key": "pallof-press",
-              "label": "Pallof press"
-            }
-          ],
-          "rest": "45–60 s",
-          "logLabels": [
-            "Face pull",
-            "Pallof"
-          ]
-        },
-        "alt": {
-          "name": "Elevação de joelhos pendurado no rig e prancha lateral",
-          "dose": "2 séries de 8–10 elevações e 25–35 s de prancha lateral por lado",
-          "cue": "Só se ainda tiveres tempo. No rig, ombros ativos, sobe os joelhos com controlo sem balançar. Depois prancha lateral, anca alta. Anota os segundos no segundo campo.",
-          "gif": "hanging-knee-raise",
-          "gifs": [
-            {
-              "key": "hanging-knee-raise",
-              "label": "Elevação de joelhos pendurado"
-            },
-            {
-              "key": "side-plank",
-              "label": "Prancha lateral"
-            }
-          ],
-          "rest": "45–60 s",
-          "logLabels": [
-            "Joelhos",
-            "Prancha"
-          ]
+          "name": "Rondas completas no AMRAP de 20 min",
+          "dose": "Anota no fim do circuito",
+          "cue": "Quando o relógio dos 20 min chegar ao fim, pára mesmo a meio dum posto se for preciso. Escreve aqui as rondas completas. Isto é o teu marcador de progresso deste treino — na próxima vez compara as rondas, não as cargas."
         }
       }
     },
@@ -2027,17 +1992,17 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
         "main": {
           "name": "Corrida 30 s / caminhada 30 s, com inclinação",
           "dose": "15 minutos no tapete",
-          "cue": "Este é o teu aquecimento e o bloco de corrida do treino — começa já aqui, no tapete. São 15 minutos no total: os esforços são curtos (30 s) e um pouco mais rápidos, com uma ligeira inclinação para poupar as articulações e subir o gasto. Se 12 km/h for demais, fica nos 10,5–11 km/h e mantém os 1–2% de inclinação. Velocidades de partida para quem está a regressar, cerca de 97 kg: se os joelhos, tornozelos ou o fôlego queixarem, baixa 1 km/h ou troca a corrida por caminhada rápida em inclinação (4–6%). Passo curto, sem bater o calcanhar com força. Não é um sprint — o trabalho deve ficar por RPE 6–7 (ainda controlas a respiração). No registo: anota a velocidade da corrida (km/h) e os minutos totais (cerca de 15). Se o tapete estiver ocupado ou quiseres variar, na zona funcional com relva podes fazer o mesmo relógio: empurrar ou puxar o trenó no período forte e caminhar de volta no fácil; virar o pneu (1–2 viragens controladas); ou corda de salto no forte e passo no sítio no fácil. Air bike, remo e SkiErg também servem. Isto substitui o tapete, não se acrescenta no fim.",
+          "cue": "Este é o teu aquecimento e o bloco de corrida do treino. São 15 minutos: 3 min fácil, depois 10 × (30 s a correr / 30 s a caminhar), 2 min fácil. Usa a tua referência de velocidades: cerca de 12 km/h nos 30 s fortes e 6,5 km/h na caminhada, com 1–2% de inclinação se as articulações estiverem bem. Não é um sprint e não é para subir a velocidade. RPE 6–7. Se 12 km/h for demais em intervalos tão curtos, fica nos 10,5–11 km/h. No registo: anota a velocidade da corrida (km/h) e os minutos totais (cerca de 15). Se o tapete estiver ocupado, usa a air bike. Na relva, o mesmo relógio no trenó, pneus ou corda substitui o tapete, não se acrescenta no fim.",
           "protocol": [
-            "0–3 min: caminhada fácil, 5–6 km/h, inclinação 0–1%, RPE 3–4.",
-            "10 × (30 s a correr 11–12 km/h a 1–2% de inclinação, RPE 7 / 30 s a caminhar 5–6 km/h a 0%).",
-            "Últimos 2 min: caminhada fácil a 0%, para transitar para o circuito de força."
+            "0–3 min: caminhada ou trote muito fácil, cerca de 6,5 km/h, inclinação 0–1%, RPE 3–4.",
+            "10 × (30 s a correr cerca de 12 km/h, 1–2% / 30 s a caminhar 6,5 km/h, 0–1%).",
+            "Últimos 2 min: caminhada fácil, para transitar para o circuito."
           ]
         },
         "alt": {
           "name": "O mesmo 30/30 na air bike",
           "dose": "15 minutos na air bike (se o tapete estiver ocupado)",
-          "cue": "Mesma estrutura de 15 minutos numa das 3 air bikes: 3 min fácil, 10 × (30 s mais forte, RPE 7 / 30 s fácil), 2 min fácil. Nos 30 s fortes acelera os braços e as pernas sem sprintar até ficar tonto. Se a air bike estiver ocupada, o SkiErg ou o remo servem com o mesmo relógio. Na zona funcional com relva podes, em vez disto, fazer o mesmo relógio: empurrar ou puxar o trenó no período forte e caminhar de volta no fácil; virar o pneu (1–2 viragens controladas); ou corda de salto no forte e passo no sítio no fácil. Isto substitui o bloco de cardio, não se acrescenta no fim.",
+          "cue": "Mesma estrutura de 15 minutos numa das 3 air bikes: 3 min fácil, 10 × (30 s mais forte, RPE 7 / 30 s fácil), 2 min fácil. Nos 30 s fortes acelera os braços e as pernas sem sprintar até ficar tonto. Se a air bike estiver ocupada, o SkiErg ou o remo servem com o mesmo relógio. Na relva podes, em vez disto, fazer o mesmo relógio no trenó, pneus ou corda.",
           "protocol": [
             "3 min fácil.",
             "10 × (30 s mais forte, RPE 7 / 30 s fácil).",
@@ -2048,163 +2013,90 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       },
       "b-lunge": {
         "id": "b-leg-w4",
-        "title": "Agachamento no hack",
+        "title": "Posto 2 · Hack / V-squat",
         "log": true,
         "circuit": true,
-        "sets": 3,
+        "sets": 1,
+        "logHint": "Anota a carga leve e as reps por ronda. Não é para subir o peso.",
         "main": {
-          "name": "Hack squat",
-          "dose": "3 rondas em circuito · 10–12 repetições, descanso 45–60 s",
-          "cue": "Circuito: faz uma série, descansa 45–60 s e passa ao exercício seguinte. São 3 rondas dos 4 postos (os 3 principais + braços). Costas e anca encostadas ao apoio, pés a meio da plataforma à largura dos ombros. Desce com controlo até cerca de 90 graus (ou até onde os joelhos e a anca estiverem confortáveis) e empurra sem bloquear com um estalo. É a máquina de discos ao lado das prensas. Se os joelhos queixarem, encurta a amplitude ou passa à alternativa.",
+          "name": "Hack squat ou V-squat, 15–20 reps leves",
+          "dose": "5 rondas · posto 2 · 15–20 reps, carga leve",
+          "cue": "Circuito de 5 rondas (não é AMRAP): percorre os 5 postos e recomeça, até completares 5 voltas. Sem descanso longo — só o tempo de mudares de posto. Deve caber em cerca de 20 minutos. Cargas leves a moderadas, 15–20 reps (RPE 6–7). Não aumentes os pesos. Num dos 2 V-squat / hack Gymleco: 15–20 reps controladas, carga com a qual as 15 saiam sem falhar. Costas no encosto, não bloqueies os joelhos com um estalo. Não trates isto como um agachamento pesado.",
           "gif": "hack-squat",
-          "rest": "45–60 s"
+          "rest": "passa já ao posto seguinte"
         },
         "alt": {
-          "name": "Glute drive / hip thrust na máquina",
-          "dose": "3 rondas em circuito · 10–12 repetições, descanso 45–60 s",
-          "cue": "Circuito: faz uma série, descansa 45–60 s e passa ao exercício seguinte. São 3 rondas dos 4 postos (os 3 principais + braços). Apoia as costas no encosto, a barra ou a almofada sobre a anca, pés firmes. Sobe a anca até ficar em linha com os ombros, aperta os glúteos no topo e desce com controlo. Há várias máquinas de glúteos; usa a glute drive de discos ou a equivalente. Se estiver ocupada, faz hip thrust com barra no banco, num rack.",
+          "name": "Glute drive / hip thrust na máquina, 15–20 reps leves",
+          "dose": "5 rondas · posto 2 · 15–20 reps, carga leve",
+          "cue": "Circuito de 5 rondas (não é AMRAP): percorre os 5 postos e recomeça, até completares 5 voltas. Sem descanso longo — só o tempo de mudares de posto. Deve caber em cerca de 20 minutos. Cargas leves a moderadas, 15–20 reps (RPE 6–7). Não aumentes os pesos. Glute drive Nautilus ou hip thrust: 15–20 reps leves a moderadas, sobe até a anca ficar em linha com os ombros. Se a máquina estiver ocupada, hip thrust com barra leve no banco.",
           "gif": "hip-thrust-machine",
-          "rest": "45–60 s"
+          "rest": "passa já ao posto seguinte"
         }
       },
       "b-press": {
         "id": "b-press",
-        "title": "Desenvolvimento de ombros",
-        "main": {
-          "name": "Desenvolvimento com halteres",
-          "dose": "3 rondas em circuito · 8–10 repetições, descanso 45–60 s",
-          "cue": "Circuito: faz uma série, descansa 45–60 s e passa ao exercício seguinte. São 3 rondas dos 4 postos (os 3 principais + braços). Sentado ou em pé, costas direitas. Empurra os halteres à vertical até quase estender os cotovelos, sem arqueares a lombar. Desce com controlo até à altura das orelhas.",
-          "gif": "db-shoulder-press",
-          "rest": "45–60 s"
-        },
-        "circuit": true,
+        "title": "Posto 3 · Desenvolvimento",
         "log": true,
-        "sets": 3,
+        "circuit": true,
+        "sets": 1,
+        "logHint": "Anota a carga leve e as reps por ronda. Não subas para 16 kg só porque as 12 saíram bem na semana 3.",
+        "main": {
+          "name": "Desenvolvimento com halteres, 15–20 reps leves",
+          "dose": "5 rondas · posto 3 · 15–20 reps, carga leve",
+          "cue": "Circuito de 5 rondas (não é AMRAP): percorre os 5 postos e recomeça, até completares 5 voltas. Sem descanso longo — só o tempo de mudares de posto. Deve caber em cerca de 20 minutos. Cargas leves a moderadas, 15–20 reps (RPE 6–7). Não aumentes os pesos. Na semana 3 fizeste 14 kg × 12. Agora o objetivo são 15–20 reps: desce para 8–10 kg por haltere (ou o peso com o qual as 15 saiam limpas). Sentado ou em pé, não arquear a lombar. Não é para subir a 16 kg.",
+          "gif": "db-shoulder-press",
+          "rest": "passa já ao posto seguinte"
+        },
         "alt": {
-          "name": "Desenvolvimento na máquina de discos (ou de pinos)",
-          "dose": "3 rondas em circuito · 8–10 repetições, descanso 45–60 s",
-          "cue": "Circuito: faz uma série, descansa 45–60 s e passa ao exercício seguinte. São 3 rondas dos 4 postos (os 3 principais + braços). Senta-te com as costas apoiadas, pegas à altura dos ombros. Empurra à vertical até quase estender, sem arqueares a lombar, e desce com controlo. Há uma máquina de discos na zona plate-loaded; se estiver ocupada, podes usar a de pinos (stack) da zona de máquinas, ou volta aos halteres.",
+          "name": "Desenvolvimento na máquina, 15–20 reps leves",
+          "dose": "5 rondas · posto 3 · 15–20 reps, carga leve",
+          "cue": "Circuito de 5 rondas (não é AMRAP): percorre os 5 postos e recomeça, até completares 5 voltas. Sem descanso longo — só o tempo de mudares de posto. Deve caber em cerca de 20 minutos. Cargas leves a moderadas, 15–20 reps (RPE 6–7). Não aumentes os pesos. Máquina de discos ou de pinos: 15–20 reps leves, ombros baixos, sem empurrar com o pescoço.",
           "gif": "lever-shoulder-press",
-          "rest": "45–60 s"
+          "rest": "passa já ao posto seguinte"
         }
       },
       "b-row": {
         "id": "b-row-w4",
-        "title": "Remada de discos",
+        "title": "Posto 4 · Remada baixa",
         "log": true,
         "circuit": true,
-        "sets": 3,
+        "sets": 1,
+        "logHint": "Anota a carga leve e as reps por ronda.",
         "main": {
-          "name": "Remada baixa com discos (low row)",
-          "dose": "3 rondas em circuito · 10–12 repetições, descanso 45–60 s",
-          "cue": "Circuito: faz uma série, descansa 45–60 s e passa ao exercício seguinte. São 3 rondas dos 4 postos (os 3 principais + braços). Peito no apoio, pés firmes, puxa as pegas até ao tronco com os cotovelos junto ao corpo, aperta as omoplatas e volta devagar. Sem balanceio. É a máquina de discos de remada baixa. Se estiver ocupada, usa a remada na polia ou a alternativa em anel.",
+          "name": "Remada baixa com discos, 15–20 reps leves",
+          "dose": "5 rondas · posto 4 · 15–20 reps, carga leve",
+          "cue": "Circuito de 5 rondas (não é AMRAP): percorre os 5 postos e recomeça, até completares 5 voltas. Sem descanso longo — só o tempo de mudares de posto. Deve caber em cerca de 20 minutos. Cargas leves a moderadas, 15–20 reps (RPE 6–7). Não aumentes os pesos. Low row Gymleco: peito no apoio, puxa com as omoplatas, 15–20 reps leves. Se estiver ocupada, usa a remada sentado de pinos (310) ou a alternativa.",
           "gif": "plate-low-row",
-          "rest": "45–60 s"
+          "rest": "passa já ao posto seguinte"
         },
         "alt": {
-          "name": "Remada em anel no rig",
-          "dose": "3 rondas em circuito · 10–12 repetições, descanso 45–60 s",
-          "cue": "Circuito: faz uma série, descansa 45–60 s e passa ao exercício seguinte. São 3 rondas dos 4 postos (os 3 principais + braços). Anéis (ou TRX) no rig, corpo em prancha, pés à frente. Puxa o peito aos anéis, omoplatas juntas, e desce com controlo. Quanto mais horizontal, mais difícil. Se não houver anéis, faz remada invertida na barra baixa do rig.",
+          "name": "Remada em anel no rig, 15–20 reps",
+          "dose": "5 rondas · posto 4 · 15–20 reps",
+          "cue": "Circuito de 5 rondas (não é AMRAP): percorre os 5 postos e recomeça, até completares 5 voltas. Sem descanso longo — só o tempo de mudares de posto. Deve caber em cerca de 20 minutos. Cargas leves a moderadas, 15–20 reps (RPE 6–7). Não aumentes os pesos. Remada em anel (ou remada invertida na barra baixa se não houver anéis): corpo em linha, puxa o peito às pegas. Se 15–20 forem demais, aproxima os pés para ficar mais fácil — não é para falhar.",
           "gif": "ring-row",
-          "rest": "45–60 s"
+          "rest": "passa já ao posto seguinte"
         }
       },
       "b-arms": {
-        "id": "b-arms-w4",
-        "title": "Bíceps e tríceps (superset)",
+        "id": "b-wall-w4",
+        "title": "Posto 5 · Wall ball",
         "log": true,
-        "logKind": "superset",
         "circuit": true,
-        "sets": 3,
+        "sets": 1,
+        "logHint": "Anota o peso da bola e as reps por ronda.",
         "main": {
-          "name": "Curl martelo com corda e pushdown em pegada invertida",
-          "dose": "3 rondas em circuito · 10–12 de cada, RPE 7, descanso 45–60 s no fim do par",
-          "cue": "Circuito: este é o 4.º posto de cada ronda (os dois exercícios seguidos). Descansa 45–60 s só no fim do par. Três rondas no total. Na mesma polia ou em polias vizinhas do cabo cruzado: curl martelo com corda na polia baixa (palmas uma para a outra) e pushdown com barra em pegada invertida (palmas para cima) na polia alta. Cotovelos fixos. RPE 7.",
-          "gif": "rope-hammer-curl",
-          "gifs": [
-            {
-              "key": "rope-hammer-curl",
-              "label": "Curl martelo com corda"
-            },
-            {
-              "key": "reverse-pushdown",
-              "label": "Pushdown em pegada invertida"
-            }
-          ],
-          "logLabels": [
-            "Martelo",
-            "Pushdown"
-          ]
+          "name": "Wall ball, 10–12 reps",
+          "dose": "5 rondas · posto 5 · 10–12 wall balls",
+          "cue": "Circuito de 5 rondas (não é AMRAP): percorre os 5 postos e recomeça, até completares 5 voltas. Sem descanso longo — só o tempo de mudares de posto. Deve caber em cerca de 20 minutos. Cargas leves a moderadas, 15–20 reps (RPE 6–7). Não aumentes os pesos. Bola leve a moderada, agacha e lança ao alvo. Depois da 5.ª ronda, pára e anota as calorias totais da air bike no posto 1. Se o ombro protestar, usa a alternativa (swing).",
+          "gif": "wall-ball",
+          "rest": "volta à air bike (nova ronda), ou termina se já forem 5"
         },
         "alt": {
-          "name": "Curl concentrado e kickback com haltere",
-          "dose": "3 rondas em circuito · 10–12 de cada, RPE 7, descanso 45–60 s no fim do par",
-          "cue": "Circuito: 4.º posto, os dois exercícios seguidos. Pausa só no fim do par. Curl concentrado (cotovelo apoiado na coxa) e kickback com haltere, tronco inclinado, braço colado ao tronco. 10–12 de cada, por braço se precisares.",
-          "gif": "concentration-curl",
-          "gifs": [
-            {
-              "key": "concentration-curl",
-              "label": "Curl concentrado"
-            },
-            {
-              "key": "db-kickback",
-              "label": "Kickback com haltere"
-            }
-          ],
-          "logLabels": [
-            "Curl",
-            "Kickback"
-          ]
-        }
-      },
-      "b-face": {
-        "id": "b-sc-w4",
-        "title": "Ombro e core (superset, opcional)",
-        "log": true,
-        "logKind": "superset",
-        "optional": true,
-        "sets": 2,
-        "main": {
-          "name": "Rotação cubana e Pallof press em pé",
-          "dose": "2 séries de 12–15 rotações cubanas e 10 Pallof por lado, carga leve",
-          "cue": "Só se ainda tiveres tempo no fim do circuito (é opcional). Rotação cubana com halteres leves (3–5 kg): sobe os cotovelos até à linha dos ombros e roda os antebraços para cima, desce na ordem inversa. Depois Pallof em pé na polia, 2 s sem deixar o tronco rodar.",
-          "gif": "cuban-rotation",
-          "gifs": [
-            {
-              "key": "cuban-rotation",
-              "label": "Rotação cubana"
-            },
-            {
-              "key": "pallof-press",
-              "label": "Pallof press"
-            }
-          ],
-          "rest": "45–60 s",
-          "logLabels": [
-            "Rotação cubana",
-            "Pallof"
-          ]
-        },
-        "alt": {
-          "name": "Reverse fly com halteres e prancha lateral",
-          "dose": "2 séries de 12–15 reverse fly e 25–35 s de prancha lateral por lado",
-          "cue": "Só se ainda tiveres tempo. Tronco a 45°, abre os braços até à linha dos ombros. Depois prancha lateral, anca alta.",
-          "gif": "db-reverse-fly",
-          "gifs": [
-            {
-              "key": "db-reverse-fly",
-              "label": "Reverse fly com halteres"
-            },
-            {
-              "key": "side-plank",
-              "label": "Prancha lateral"
-            }
-          ],
-          "rest": "45–60 s",
-          "logLabels": [
-            "Reverse fly",
-            "Prancha"
-          ]
+          "name": "Swing com kettlebell, 12–15 reps",
+          "dose": "5 rondas · posto 5 · 12–15 swings",
+          "cue": "Circuito de 5 rondas (não é AMRAP): percorre os 5 postos e recomeça, até completares 5 voltas. Sem descanso longo — só o tempo de mudares de posto. Deve caber em cerca de 20 minutos. Cargas leves a moderadas, 15–20 reps (RPE 6–7). Não aumentes os pesos. Swing russo, impulso na anca, 12–15 reps com um KB que te deixe acabar as 5 rondas. Depois anota as calorias totais da air bike.",
+          "gif": "kb-swing",
+          "rest": "volta à air bike (nova ronda), ou termina se já forem 5"
         }
       }
     },
@@ -2407,10 +2299,66 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       }
     },
     "meta": {
-      "a": "<aside class=\"callout info\"><p class=\"lead\">Semana 4 (30 de novembro a 6 de dezembro de 2026)</p><p>Objetivo: 2 musculação + 1–2 boxe, sem dias fixos — esta semana C e A (B de reserva). Começa pelos 14 min no tapete (intervalos 1/1; se o tapete estiver ocupado, o SkiErg). Depois o circuito: a âncora continua a ser a prensa a 45°; os outros postos mudam para o rig e o rack — pull-up (ou máquina de chin-up assistido) e supino com barra (ou inclinado de discos), mais braços no cabo cruzado. O ombro/core é opcional. Cargas da prensa: vê a nota no cartão. Se quiseres, no fim (já fora dos 40 minutos) há sauna e banho de gelo — é opcional.</p></aside>\n        <dl class=\"props\"><div><dt>Foco</dt><dd>Tapete + circuito — prensa (âncora), pull-up ou chin-up assistido, supino no rack e braços</dd></div><div><dt>Duração</dt><dd>cerca de 40 minutos (12–15 min no tapete + circuito de força; ombro/core opcional)</dd></div><div><dt>Tapete</dt><dd>14 min, intervalos 1/1 (alt: SkiErg) ou, na relva: trenó, pneus ou corda</dd></div><div><dt>Força</dt><dd>Circuito de 4 postos × 3 rondas, descanso 45–60 s, RPE 7. Ombro/core só se ainda tiveres tempo.</dd></div><div><dt>Âncora</dt><dd>O exercício âncora mantém o mesmo cartão, para comparares cargas; os outros rodam pelas máquinas e racks da TTF.</dd></div></dl>",
-      "b": "<aside class=\"callout info\"><p class=\"lead\">Semana 4 (30 de novembro a 6 de dezembro de 2026)</p><p>Treino B está de reserva esta semana — usa-o se faltares ao A ou ao C. Começa pelos 15 min no tapete (30/30 com inclinação; alternativa: air bike). A âncora continua a ser o desenvolvimento com halteres; os outros postos passam pelo hack squat (ou glute drive) e pela remada baixa com discos (ou remada em anel). Ombro/core opcional. Anota a carga do desenvolvimento, ainda não há registo. Se quiseres, no fim (já fora dos 40 minutos) há sauna e banho de gelo — é opcional.</p></aside>\n        <dl class=\"props\"><div><dt>Foco</dt><dd>Tapete + circuito — hack squat, desenvolvimento (âncora), remada de discos e braços</dd></div><div><dt>Duração</dt><dd>cerca de 40 minutos (12–15 min no tapete + circuito de força; ombro/core opcional)</dd></div><div><dt>Tapete</dt><dd>15 min, intervalos 30/30 com inclinação (alt: air bike) ou, na relva: trenó, pneus ou corda</dd></div><div><dt>Força</dt><dd>Circuito de 4 postos × 3 rondas, descanso 45–60 s, RPE 7. Ombro/core só se ainda tiveres tempo.</dd></div><div><dt>Âncora</dt><dd>O exercício âncora mantém o mesmo cartão, para comparares cargas; os outros rodam pelas máquinas e racks da TTF.</dd></div></dl>",
+      "a": "<aside class=\"callout info\"><p class=\"lead\">Semana 4 (30 de novembro a 6 de dezembro de 2026)</p><p>O foco desta semana passou a ser a perda de gordura: cardio, HIIT e circuitos, com cargas leves e muitas repetições — não é para subir os pesos. O Treino C já está feito; quando tiveres cerca de 40 minutos, faz o A. Começa pelos 14 min no tapete (1/1 à tua referência atual: 12 km/h / 6,5 km/h; alternativa: SkiErg). Depois um AMRAP de 20 min com 5 postos: air bike, prensa, swing, remada e chest press. Anota as rondas completas no fim. Mantém 1–2 aulas de boxe. Se quiseres, experimenta uma aula de cycling na TTF, num dia de folga ou em vez do B de reserva. Sauna e banho de gelo no fim são opcionais e ficam de fora dos 40 minutos.</p></aside>\n        <dl class=\"props\"><div><dt>Foco</dt><dd>Perda de gordura — tapete + circuito metabólico (cargas leves, 12–20 reps)</dd></div><div><dt>Duração</dt><dd>cerca de 40 minutos (14 min no tapete + AMRAP de 20 min)</dd></div><div><dt>Tapete</dt><dd>14 min, intervalos 1/1 a 12 / 6,5 km/h (alt: SkiErg)</dd></div><div><dt>Circuito</dt><dd>AMRAP 20 min, 5 postos, sem descanso longo. Marcador: rondas completas.</dd></div><div><dt>Cargas</dt><dd>Leves a moderadas, 15–20 reps. Se não saírem 15 seguidas, baixa o peso. Não aumentes a carga.</dd></div></dl>",
+      "b": "<aside class=\"callout info\"><p class=\"lead\">Semana 4 (30 de novembro a 6 de dezembro de 2026)</p><p>Treino B está de reserva — usa-o se faltares ao A, ou se quiseres mais uma sessão de cardio. O foco é perda de gordura, não cargas. Começa pelos 15 min no tapete (30/30, cerca de 12 / 6,5 km/h, com ligeira inclinação; alternativa: air bike). Depois 5 rondas de 5 postos: air bike, hack squat, desenvolvimento, remada e wall ball, cargas leves e 15–20 reps. O marcador é as calorias totais na air bike. Mantém 1–2 aulas de boxe. Se quiseres, experimenta uma aula de cycling na TTF, num dia de folga. Sauna e banho de gelo no fim são opcionais e ficam de fora dos 40 minutos.</p></aside>\n        <dl class=\"props\"><div><dt>Foco</dt><dd>Perda de gordura — tapete + 5 rondas metabólicas (cargas leves, 12–20 reps)</dd></div><div><dt>Duração</dt><dd>cerca de 40 minutos (15 min no tapete + 5 rondas em ~20 min)</dd></div><div><dt>Tapete</dt><dd>15 min, intervalos 30/30 a 12 / 6,5 km/h, com inclinação (alt: air bike)</dd></div><div><dt>Circuito</dt><dd>5 rondas × 5 postos, sem descanso longo. Marcador: calorias totais na air bike.</dd></div><div><dt>Cargas</dt><dd>Leves a moderadas, 15–20 reps. Não aumentes os pesos desta semana.</dd></div></dl>",
       "c": "<aside class=\"callout info\"><p class=\"lead\">Semana 4 (30 de novembro a 6 de dezembro de 2026)</p><p>Objetivo: 2 musculação + 1–2 boxe, sem dias fixos — esta semana C e A (B de reserva). Começa pelos 14 min no tapete (pirâmide de inclinação, o bloco mais amigo das articulações; alternativa: remo). A âncora continua a ser o supino inclinado com halteres; os outros postos são o romeno com barra no rack (ou glute drive) e a remada invertida no rig (ou remada na polia). Ombro/core opcional. Se quiseres, no fim (já fora dos 40 minutos) há sauna e banho de gelo — é opcional.</p></aside>\n        <dl class=\"props\"><div><dt>Foco</dt><dd>Tapete + circuito — romeno no rack, inclinado (âncora), remada no rig e braços</dd></div><div><dt>Duração</dt><dd>cerca de 40 minutos (12–15 min no tapete + circuito de força; ombro/core opcional)</dd></div><div><dt>Tapete</dt><dd>14 min, pirâmide de inclinação e trote (alt: remo) ou, na relva: trenó, pneus ou corda</dd></div><div><dt>Força</dt><dd>Circuito de 4 postos × 3 rondas, descanso 45–60 s, RPE 7. Ombro/core só se ainda tiveres tempo.</dd></div><div><dt>Âncora</dt><dd>O exercício âncora mantém o mesmo cartão, para comparares cargas; os outros rodam pelas máquinas e racks da TTF.</dd></div></dl>",
       "boxe": "<aside class=\"callout info\"><p class=\"lead\">Boxe na TTF Maia — semana 4</p><p>Uma ou duas aulas esta semana, quando calhar — não há dia fixo. Marca cada aula como feita e anota a duração e o RPE. Não precisas do aquecimento nem dos alongamentos do plano neste dia. Se no dia seguinte as pernas ou os ombros estiverem carregados, reduz a carga no circuito (a âncora mantém-se, mas podes baixar 2,5–5 kg).</p></aside>\n        <dl class=\"props\"><div><dt>Objetivo</dt><dd>1–2 aulas por semana, sem dia fixo</dd></div><div><dt>Duração</dt><dd>a da aula (normalmente 45–60 min)</dd></div><div><dt>Registo</dt><dd>Minutos, RPE 1–10 e notas opcionais</dd></div></dl>"
+    },
+    "insertAfter": {
+      "a-run": [
+        {
+          "id": "a-bike-w4",
+          "title": "Posto 1 · Air bike",
+          "log": true,
+          "circuit": true,
+          "sets": 1,
+          "kgLabel": "kcal / ronda",
+          "repsLabel": "Segundos (opcional)",
+          "logTitle": "Registo da air bike",
+          "logHint": "Anota as kcal de uma ronda típica (e os segundos, se quiseres). As calorias totais não são o marcador deste treino — isso fica nas rondas do AMRAP.",
+          "main": {
+            "name": "Air bike, 8–10 kcal",
+            "dose": "AMRAP 20 min · posto 1 · 8–10 kcal (cerca de 30–40 s)",
+            "cue": "AMRAP de 20 minutos, 5 postos, nesta ordem: 1) air bike, 2) prensa, 3) swing, 4) remada, 5) chest press. Termina o posto e passa já ao seguinte, sem descanso longo. Cargas leves a moderadas: escolhe um peso com o qual faças 15–20 reps seguidas (RPE 6–7). Não aumentes a carga — se as 15 não saírem, baixa o peso. Na air bike: 8–10 kcal por ronda, ritmo firme mas sustentável, sem sprintar até ficar tonto. Se a bike estiver ocupada, usa o SkiErg com o mesmo trabalho.",
+            "gif": "air-bike",
+            "rest": "passa já ao posto seguinte"
+          },
+          "alt": {
+            "name": "SkiErg, 8–10 kcal",
+            "dose": "AMRAP 20 min · posto 1 · 8–10 kcal",
+            "cue": "AMRAP de 20 minutos, 5 postos, nesta ordem: 1) air bike, 2) prensa, 3) swing, 4) remada, 5) chest press. Termina o posto e passa já ao seguinte, sem descanso longo. Cargas leves a moderadas: escolhe um peso com o qual faças 15–20 reps seguidas (RPE 6–7). Não aumentes a carga — se as 15 não saírem, baixa o peso. No SkiErg: 8–10 kcal por ronda, puxadas longas. Se também estiver ocupado, 30–40 s de corda de salto ou de remo servem.",
+            "gif": "ski-erg",
+            "rest": "passa já ao posto seguinte"
+          }
+        }
+      ],
+      "b-run": [
+        {
+          "id": "b-bike-w4",
+          "title": "Posto 1 · Air bike",
+          "log": true,
+          "circuit": true,
+          "sets": 1,
+          "kgLabel": "Calorias totais",
+          "repsLabel": "kcal / ronda (opcional)",
+          "logTitle": "Marcador: calorias na air bike",
+          "logHint": "Este é o marcador do Treino B. No fim das 5 rondas, anota as calorias totais da air bike. Se quiseres, escreve também as kcal de uma ronda típica.",
+          "main": {
+            "name": "Air bike, 8–10 kcal",
+            "dose": "5 rondas · posto 1 · 8–10 kcal (cerca de 30–40 s)",
+            "cue": "Circuito de 5 rondas (não é AMRAP): percorre os 5 postos e recomeça, até completares 5 voltas. Sem descanso longo — só o tempo de mudares de posto. Deve caber em cerca de 20 minutos. Cargas leves a moderadas, 15–20 reps (RPE 6–7). Não aumentes os pesos. Na air bike: 8–10 kcal por ronda, ritmo firme e sustentável. No fim das 5 rondas, olha para o totalizador e anota as calorias totais — esse é o teu marcador de progresso (não a carga das máquinas).",
+            "gif": "air-bike",
+            "rest": "passa já ao posto seguinte"
+          },
+          "alt": {
+            "name": "SkiErg, 8–10 kcal",
+            "dose": "5 rondas · posto 1 · 8–10 kcal",
+            "cue": "Circuito de 5 rondas (não é AMRAP): percorre os 5 postos e recomeça, até completares 5 voltas. Sem descanso longo — só o tempo de mudares de posto. Deve caber em cerca de 20 minutos. Cargas leves a moderadas, 15–20 reps (RPE 6–7). Não aumentes os pesos. No SkiErg: 8–10 kcal por ronda. No fim, anota as calorias totais, como marcador desta sessão. Se também estiver ocupado, 30–40 s de remo ou de corda servem.",
+            "gif": "ski-erg",
+            "rest": "passa já ao posto seguinte"
+          }
+        }
+      ]
     }
   }
 };
@@ -2628,9 +2576,10 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     const done = finishedStrengthSessions(week);
     const labels = { a: "A", b: "B", c: "C" };
     const names = done.map((s) => labels[s]).join(" e ");
+    const sessWord = week === "4" ? "sessões" : "sessões de musculação";
     const muscle = done.length
-      ? `${done.length} de 2 sessões de musculação feitas (${names})`
-      : "0 de 2 sessões de musculação feitas";
+      ? `${done.length} de 2 ${sessWord} feitas (${names})`
+      : `0 de 2 ${sessWord} feitas`;
     const boxe = boxeLoggedCount(week);
     return `${muscle} · ${boxe} de 1–2 aulas de boxe`;
   }
@@ -2641,6 +2590,13 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     const pair = sug.map((t) => labels[t]).join(" e ");
     const reserve = ["a", "b", "c"].filter((t) => !sug.includes(t));
     const reserveTxt = reserve.length ? ` O ${reserve.map((t) => labels[t]).join(" e o ")} fica de reserva, se faltares a um deles.` : "";
+    if (state.week === "4") {
+      return `<aside class="callout info" id="week-objective">
+      <p class="lead">Objetivo desta semana: perda de gordura — cardio, HIIT e circuitos</p>
+      <p class="week-progress" id="week-progress"><strong>Esta semana:</strong> ${esc(weekProgressText(state.week))}</p>
+      <p>O foco passou a ser perder gordura, não subir cargas. Cada sessão de ~40 min começa por 12–15 min de intervalos no tapete e segue um circuito metabólico com cargas leves e muitas repetições (12–20). Esta semana prefere ${esc(pair)};${reserveTxt} Mantém 1–2 aulas de boxe, quando a aula calhar. Se quiseres, experimenta também uma aula de cycling na TTF, num dia de folga ou em vez do treino de reserva. Sauna e banho de gelo no fim são opcionais e ficam de fora dos 40 minutos.</p>
+    </aside>`;
+    }
     return `<aside class="callout info" id="week-objective">
       <p class="lead">Objetivo: 2 musculação + 1–2 boxe, sem dias fixos</p>
       <p class="week-progress" id="week-progress"><strong>Esta semana:</strong> ${esc(weekProgressText(state.week))}</p>
@@ -3354,13 +3310,35 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
         ${ref}
       </div>`;
     }
+    if (card.logKind === "marker") {
+      const n = setCount(state.week, card.id) || 1;
+      const sets = getLoadSets(state.week, card.id, side, n);
+      const prev = previousLog(state.week, card.id, side);
+      const label = card.repsLabel || "Rondas";
+      const hint = card.logHint || "Anota o marcador no fim do circuito.";
+      const rows = sets.map((s, i) => `
+      <div class="set" data-log-card="${esc(card.id)}" data-log-side="${esc(side)}" data-log-index="${i}">
+        <div class="set-n">${n > 1 ? `Registo ${i + 1}` : "Registo"}</div>
+        <label class="field">${esc(label)}
+          <input type="text" inputmode="decimal" autocomplete="off" name="reps-${esc(card.id)}-${i}" value="${esc(s.reps)}" data-field="reps" aria-label="${esc(label)}">
+        </label>
+      </div>
+      ${refText(prev, i, label)}`).join("");
+      return `
+      <div class="log">
+        <h4>${esc(card.logTitle || "Marcador")}</h4>
+        <p class="hint">${esc(hint)}</p>
+        ${rows}
+      </div>`;
+    }
     const n = setCount(state.week, card.id);
     if (!n) return "";
-    const second = SECOND_LABEL[card.id] || "Reps";
+    const sideDef = card[side] || card.main || {};
+    const second = sideDef.repsLabel || card.repsLabel || SECOND_LABEL[card.id] || "Reps";
+    const kgLabel = sideDef.kgLabel || card.kgLabel || "Carga (kg)";
     const sets = getLoadSets(state.week, card.id, side, n);
     const prev = previousLog(state.week, card.id, side);
     const superset = card.logKind === "superset";
-    const sideDef = card[side] || card.main || {};
     const ssLabels = (sideDef.logLabels || card.logLabels || ["Bíceps", "Tríceps"]);
     const [lab1, lab2] = ssLabels;
     const rows = sets.map((s, i) => {
@@ -3372,8 +3350,8 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
         <label class="field">${esc(lab2)} (kg)
           <input type="text" inputmode="decimal" autocomplete="off" name="kg2-${esc(card.id)}-${i}" value="${esc(pair.kg2)}" data-field="kg2" aria-label="Série ${i + 1}, carga ${esc(lab2.toLowerCase())} em kg">
         </label>` : `
-        <label class="field">Carga (kg)
-          <input type="text" inputmode="decimal" autocomplete="off" name="kg-${esc(card.id)}-${i}" value="${esc(s.kg)}" data-field="kg" aria-label="Série ${i + 1}, carga em kg">
+        <label class="field">${esc(kgLabel)}
+          <input type="text" inputmode="decimal" autocomplete="off" name="kg-${esc(card.id)}-${i}" value="${esc(s.kg)}" data-field="kg" aria-label="Série ${i + 1}, ${esc(kgLabel.toLowerCase())}">
         </label>`;
       return `
       <div class="set" data-log-card="${esc(card.id)}" data-log-side="${esc(side)}" data-log-index="${i}">
@@ -3385,14 +3363,14 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       </div>
       ${refText(prev, i, second)}`;
     }).join("");
-    const hint = superset
+    const hint = card.logHint || (superset
       ? (sideDef.logLabels || card.logLabels
         ? `Anota a carga dos dois exercícios (${lab1} e ${lab2}) e as reps. Se um deles for com elástico ou sem peso, deixa a carga em branco. A referência é o último registo da semana anterior, nesta opção.`
         : "Anota a carga do bíceps e do tríceps e as reps (as mesmas 10–12 nos dois, se coincidirem). A referência é o último registo da semana anterior, nesta opção.")
-      : `Anota o peso e as ${second.toLowerCase()} de cada série. A referência é o último registo da semana anterior (nesta opção), para te guiar na progressão.`;
+      : `Anota o peso e as ${second.toLowerCase()} de cada série. A referência é o último registo da semana anterior (nesta opção), para te guiar na progressão.`);
     return `
       <div class="log">
-        <h4>Registo de carga</h4>
+        <h4>${esc(card.logTitle || "Registo de carga")}</h4>
         <p class="hint">${esc(hint)}</p>
         ${rows}
       </div>`;
@@ -4275,7 +4253,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   if (installHint && isStandalone) installHint.hidden = true;
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js?v=9", { scope: "./" }).catch((err) => console.warn("SW", err));
+    navigator.serviceWorker.register("./sw.js?v=10", { scope: "./" }).catch((err) => console.warn("SW", err));
   }
 
   window.__treino = { supabase, onSignedIn, generatePlan, isMarioEmail, marioProfilePayload, translateAuthError, signUpViaFunction, getState: () => state, BOXE_CARDS };
