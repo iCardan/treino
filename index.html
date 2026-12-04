@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ttf-build v10 2026-12-01 fatloss -->
+<!-- ttf-build v11 2026-12-04 cross -->
 <html lang="pt-PT">
 <head>
   <base href="/treino/">
@@ -913,6 +913,7 @@ button.btn.linkish {
           <button type="button" data-tab="a" aria-pressed="true">Treino A</button>
           <button type="button" data-tab="b" aria-pressed="false">Treino B</button>
           <button type="button" data-tab="c" aria-pressed="false">Treino C</button>
+          <button type="button" data-tab="cross" aria-pressed="false">Cross</button>
           <button type="button" data-tab="boxe" aria-pressed="false">Boxe</button>
           <button type="button" data-tab="d" aria-pressed="false">Dia D (opcional)</button>
           <button type="button" data-tab="stretch" aria-pressed="false">Alongamentos</button>
@@ -1164,7 +1165,8 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   <script>
 (() => {
   const WEEKS = ["1", "2", "3", "4"];
-  const TABS = ["warmup", "a", "b", "c", "boxe", "d", "stretch"];
+  const TABS = ["warmup", "a", "b", "c", "cross", "boxe", "d", "stretch"];
+  const FINISH_TABS = ["a", "b", "c", "cross"];
   const MAIN_VOLUME = new Set([
     "a-squat", "a-pulldown", "a-press", "b-lunge", "c-bulgarian",
   ]);
@@ -1177,6 +1179,10 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     "b-bike-w4", "b-wall-w4",
     "c-run", "c-bulgarian", "c-incline", "c-row", "c-arms", "c-lateral", "c-sc",
     "c-hinge-w4", "c-pull-w4", "c-arms-w4", "c-sc-w4",
+    "x-run",
+    "x1-bike", "x1-sled", "x1-row", "x1-swing", "x1-wall", "x1-result",
+    "x2-bike", "x2-tire", "x2-row", "x2-swing", "x2-box", "x2-result",
+    "x3-ski", "x3-rope", "x3-farmers", "x3-box", "x3-row", "x3-result",
   ]);
   const ARM_IDS = new Set(["a-arms", "b-arms", "c-arms"]);
   const SECOND_LABEL = {};
@@ -2424,6 +2430,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     week: "1",
     tab: "a",
     dayD: "z2",
+    crossWod: "1",
     pick: {},
     done: {},
     loads: {},
@@ -2479,8 +2486,9 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     if (usesDefaultPlan() || days >= 3) tabs.push("c");
     // for 2-day plans keep A and B, plus boxe
     if (!usesDefaultPlan() && days === 2) {
-      return ["warmup", "a", "b", "boxe", "stretch"];
+      return ["warmup", "a", "b", "cross", "boxe", "stretch"];
     }
+    tabs.push("cross");
     tabs.push("boxe");
     const v = usesDefaultPlan() ? variantFor(state.week) : null;
     const noDayD = Boolean(v && v.noDayD);
@@ -2495,6 +2503,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       week: WEEKS.includes(raw.week) ? raw.week : "1",
       tab: TABS.includes(raw.tab) ? raw.tab : "a",
       dayD: raw.dayD === "metcon" ? "metcon" : "z2",
+      crossWod: ["1", "2", "3"].includes(raw.crossWod) ? raw.crossWod : "1",
       pick: raw.pick && typeof raw.pick === "object" ? raw.pick : {},
       done: raw.done && typeof raw.done === "object" ? raw.done : {},
       loads: raw.loads && typeof raw.loads === "object" ? raw.loads : {},
@@ -2532,6 +2541,491 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       },
     },
   ];
+
+
+  const CROSS_RUN = {
+    id: "x-run",
+    title: "Intervalos no tapete (1/1)",
+    log: true,
+    logKind: "run",
+    sets: 1,
+    main: {
+      name: "Corrida 1 min / caminhada 1 min",
+      dose: "12–15 minutos no tapete, antes do WOD",
+      cue: "Faz este bloco no tapete antes do circuito de cross. A tua referência atual é 1 min a 12 km/h e 1 min a 6,5 km/h, inclinação 0–1%. São cerca de 14 minutos no total (5 intervalos de 1/1), com 3 minutos fáceis no início. Não é para ir mais depressa: RPE 6–7, respiração ainda controlada. Se os joelhos ou o fôlego queixarem, baixa 1 km/h na corrida ou troca por caminhada rápida em inclinação (4–6%). No registo: anota a velocidade da corrida (km/h) e os minutos totais (cerca de 14). O tempo do WOD conta-se à parte — o relógio do circuito começa só depois deste bloco. Se o tapete estiver ocupado, usa o SkiErg (alternativa do cartão).",
+      protocol: [
+        "0–3 min: caminhada ou trote muito fácil, cerca de 6,5 km/h, inclinação 0–1%, RPE 3–4.",
+        "5 × (1 min a correr 12 km/h, 0–1%, RPE 6–7 / 1 min a caminhar 6,5 km/h, 0%).",
+        "Último 1 min: caminhada fácil, para transitar para o WOD."
+      ]
+    },
+    alt: {
+      name: "O mesmo 1/1 no SkiErg",
+      dose: "12–15 minutos no SkiErg (se o tapete estiver ocupado)",
+      cue: "Mesma estrutura no SkiErg: 3 min fácil, 5 × (1 min mais forte, RPE 6–7 / 1 min muito fácil), 1 min fácil. Puxadas longas, sem desleixar a postura. Se o SkiErg também estiver ocupado, usa o remo ou a air bike com o mesmo relógio. Isto substitui o bloco do tapete, não se acrescenta no fim.",
+      protocol: [
+        "3 min fácil, ritmo de conversa.",
+        "5 × (1 min mais forte, RPE 6–7 / 1 min fácil).",
+        "1 min fácil."
+      ],
+      gif: "ski-erg"
+    }
+  };
+
+  const CROSS_WODS = {
+    "1": {
+      label: "WOD 1",
+      lead: "WOD 1 — Circuito da zona de cross (AMRAP ~20 min)",
+      blurb: "O circuito que fizeste a 4 dez: só zona de cross, sem máquinas. Depois do tapete, faz tantas voltas quanto conseguires em cerca de 20 minutos, nesta ordem. Cargas leves. Anota as voltas e o tempo no último cartão.",
+      cards: [
+        {
+          id: "x1-bike",
+          title: "Posto 1 · Air bike",
+          log: true,
+          circuit: true,
+          sets: 1,
+          kgLabel: "kcal / volta",
+          repsLabel: "Segundos (opcional)",
+          main: {
+            name: "Air bike, 8–10 kcal",
+            dose: "AMRAP ~20 min · posto 1 · 8–10 kcal",
+            cue: "Ritmo firme mas sustentável, sem sprintar até ficar tonto. Termina as 8–10 kcal e passa já ao trenó. Se a bike estiver ocupada, usa o SkiErg com o mesmo trabalho.",
+            gif: "air-bike",
+            rest: "passa já ao posto seguinte"
+          },
+          alt: {
+            name: "SkiErg, 8–10 kcal",
+            dose: "AMRAP ~20 min · posto 1 · 8–10 kcal",
+            cue: "Puxadas longas, 8–10 kcal, e passa já ao trenó. Se também estiver ocupado, o remo com o mesmo trabalho serve — desde que não troques a ordem dos postos seguintes.",
+            gif: "ski-erg",
+            rest: "passa já ao posto seguinte"
+          }
+        },
+        {
+          id: "x1-sled",
+          title: "Posto 2 · Trenó",
+          log: true,
+          circuit: true,
+          sets: 1,
+          kgLabel: "Carga (leve)",
+          repsLabel: "Idas e voltas",
+          main: {
+            name: "Trenó na relva, uma ida e volta, leve",
+            dose: "AMRAP ~20 min · posto 2 · 1 ida e volta, carga leve",
+            cue: "Empurra o trenó na relva até ao outro lado e traz de volta, com pouca carga. Passo curto, tronco firme, sem acelerar a perder a postura. A animação é um empurrar de discos — o movimento é o mesmo. Se o trenó estiver ocupado, usa a alternativa (corda de batalha).",
+            gif: "plate-push",
+            rest: "passa já ao posto seguinte"
+          },
+          alt: {
+            name: "Corda de batalha, 30–40 s",
+            dose: "AMRAP ~20 min · posto 2 · 30–40 s",
+            cue: "Ondas contínuas durante 30–40 s, joelho macio, sem encolher os ombros. Depois passa já ao remo. (A variação com virar pneu está no WOD 2.)",
+            gif: "battle-rope",
+            rest: "passa já ao posto seguinte"
+          }
+        },
+        {
+          id: "x1-row",
+          title: "Posto 3 · Remo",
+          log: true,
+          circuit: true,
+          sets: 1,
+          kgLabel: "kcal / volta",
+          repsLabel: "Segundos (opcional)",
+          main: {
+            name: "Remo, 8–10 kcal",
+            dose: "AMRAP ~20 min · posto 3 · 8–10 kcal",
+            cue: "Passada longa, remada firme, 8–10 kcal e passa já ao swing. Se o remo estiver ocupado, usa o SkiErg com o mesmo trabalho.",
+            gif: "rowing",
+            rest: "passa já ao posto seguinte"
+          },
+          alt: {
+            name: "SkiErg, 8–10 kcal",
+            dose: "AMRAP ~20 min · posto 3 · 8–10 kcal",
+            cue: "Puxadas longas, 8–10 kcal, e passa já ao swing. Se o SkiErg também estiver ocupado, 30–40 s de corda de salto servem.",
+            gif: "ski-erg",
+            rest: "passa já ao posto seguinte"
+          }
+        },
+        {
+          id: "x1-swing",
+          title: "Posto 4 · Swing",
+          log: true,
+          circuit: true,
+          sets: 1,
+          kgLabel: "Carga (kg)",
+          repsLabel: "Reps",
+          main: {
+            name: "Swing com kettlebell, 12–15 reps",
+            dose: "AMRAP ~20 min · posto 4 · 12–15 reps, carga leve a moderada",
+            cue: "Kettlebell que te deixe fazer 12–15 swings seguidos com quadril explosivo e costas neutras. Não é para empurrar carga. Se não houver kettlebell, usa a alternativa (slam ball).",
+            gif: "kb-swing",
+            rest: "passa já ao posto seguinte"
+          },
+          alt: {
+            name: "Slam ball, 10–12 reps",
+            dose: "AMRAP ~20 min · posto 4 · 10–12 reps",
+            cue: "Bola acima da cabeça e slam no chão, 10–12 reps, ritmo constante. Depois passa já ao wall ball.",
+            gif: "ball-slam",
+            rest: "passa já ao posto seguinte"
+          }
+        },
+        {
+          id: "x1-wall",
+          title: "Posto 5 · Wall ball",
+          log: true,
+          circuit: true,
+          sets: 1,
+          kgLabel: "Carga (kg)",
+          repsLabel: "Reps",
+          main: {
+            name: "Wall ball, 10–12 reps",
+            dose: "AMRAP ~20 min · posto 5 · 10–12 reps",
+            cue: "Agacha e lança à marca, apanha em descida, 10–12 reps. Bola leve a moderada. Quando acabares a série, isso fecha a volta — volta à air bike. Se quiseres variar este posto, usa o step-up na caixa (também é o WOD 2).",
+            gif: "wall-ball",
+            rest: "volta ao posto 1"
+          },
+          alt: {
+            name: "Step-up na caixa, 10–12 reps (alternadas)",
+            dose: "AMRAP ~20 min · posto 5 · 10–12 reps no total, alternando as pernas",
+            cue: "Caixa estável, passo controlado, joelho alinhado. 10–12 subidas no total (alternando as pernas). Depois volta à air bike.",
+            gif: "box-stepup",
+            rest: "volta ao posto 1"
+          }
+        },
+        {
+          id: "x1-result",
+          title: "Resultado do WOD 1",
+          log: true,
+          logKind: "wod-result",
+          sets: 1,
+          kgLabel: "Voltas",
+          repsLabel: "Tempo (min:s)",
+          logTitle: "Voltas e tempo do circuito",
+          logHint: "Anota as voltas completas e o tempo total do circuito (por exemplo 5 e 16:30). O bloco do tapete não entra neste tempo.",
+          main: {
+            name: "Voltas e tempo do circuito",
+            dose: "Anota no fim do WOD",
+            cue: "Quando puseres o relógio no 20:00, ou quando parares, escreve as voltas completas e o tempo. A 4 dez o resultado foi 5 voltas em 16 min 30 s — essa é a tua primeira referência."
+          }
+        }
+      ]
+    },
+    "2": {
+      label: "WOD 2",
+      lead: "WOD 2 — Variação: pneu e step-up (AMRAP ~20 min)",
+      blurb: "A mesma estrutura do WOD 1, na zona de cross, sem máquinas. Troca o trenó por virar pneu e o wall ball por step-up na caixa. Depois do tapete, tantas voltas quanto conseguires em cerca de 20 minutos.",
+      cards: [
+        {
+          id: "x2-bike",
+          title: "Posto 1 · Air bike",
+          log: true,
+          circuit: true,
+          sets: 1,
+          kgLabel: "kcal / volta",
+          repsLabel: "Segundos (opcional)",
+          main: {
+            name: "Air bike, 8–10 kcal",
+            dose: "AMRAP ~20 min · posto 1 · 8–10 kcal",
+            cue: "Ritmo firme mas sustentável. 8–10 kcal e passa já ao pneu. Se a bike estiver ocupada, usa o SkiErg.",
+            gif: "air-bike",
+            rest: "passa já ao posto seguinte"
+          },
+          alt: {
+            name: "SkiErg, 8–10 kcal",
+            dose: "AMRAP ~20 min · posto 1 · 8–10 kcal",
+            cue: "Puxadas longas, 8–10 kcal, e passa já ao pneu.",
+            gif: "ski-erg",
+            rest: "passa já ao posto seguinte"
+          }
+        },
+        {
+          id: "x2-tire",
+          title: "Posto 2 · Pneu",
+          log: true,
+          circuit: true,
+          sets: 1,
+          kgLabel: "Pneu (nota, se quiseres)",
+          repsLabel: "Viragens",
+          main: {
+            name: "Virar pneu, 1–2 viragens, leve e controlado",
+            dose: "AMRAP ~20 min · posto 2 · 1–2 viragens",
+            cue: "Escolhe um pneu que consigas virar com técnica, não à força máxima: pés estáveis, anca a empurrar, costas neutras. 1–2 viragens por volta chegam. Não há animação deste movimento — vai com calma. Se o pneu não estiver acessível, usa o trenó (alternativa).",
+            rest: "passa já ao posto seguinte"
+          },
+          alt: {
+            name: "Trenó na relva, uma ida e volta, leve",
+            dose: "AMRAP ~20 min · posto 2 · 1 ida e volta, carga leve",
+            cue: "Empurra o trenó até ao outro lado e traz de volta, com pouca carga. A animação é um empurrar de discos — o movimento é o mesmo.",
+            gif: "plate-push",
+            rest: "passa já ao posto seguinte"
+          }
+        },
+        {
+          id: "x2-row",
+          title: "Posto 3 · Remo",
+          log: true,
+          circuit: true,
+          sets: 1,
+          kgLabel: "kcal / volta",
+          repsLabel: "Segundos (opcional)",
+          main: {
+            name: "Remo, 8–10 kcal",
+            dose: "AMRAP ~20 min · posto 3 · 8–10 kcal",
+            cue: "Passada longa, 8–10 kcal, e passa já ao swing. Se o remo estiver ocupado, usa o SkiErg.",
+            gif: "rowing",
+            rest: "passa já ao posto seguinte"
+          },
+          alt: {
+            name: "SkiErg, 8–10 kcal",
+            dose: "AMRAP ~20 min · posto 3 · 8–10 kcal",
+            cue: "Puxadas longas, 8–10 kcal, e passa já ao swing.",
+            gif: "ski-erg",
+            rest: "passa já ao posto seguinte"
+          }
+        },
+        {
+          id: "x2-swing",
+          title: "Posto 4 · Swing",
+          log: true,
+          circuit: true,
+          sets: 1,
+          kgLabel: "Carga (kg)",
+          repsLabel: "Reps",
+          main: {
+            name: "Swing com kettlebell, 12–15 reps",
+            dose: "AMRAP ~20 min · posto 4 · 12–15 reps, carga leve a moderada",
+            cue: "Kettlebell que te deixe fazer 12–15 swings seguidos com quadril explosivo e costas neutras. Se não houver kettlebell, usa a slam ball.",
+            gif: "kb-swing",
+            rest: "passa já ao posto seguinte"
+          },
+          alt: {
+            name: "Slam ball, 10–12 reps",
+            dose: "AMRAP ~20 min · posto 4 · 10–12 reps",
+            cue: "Bola acima da cabeça e slam no chão, 10–12 reps, ritmo constante. Depois passa já ao step-up.",
+            gif: "ball-slam",
+            rest: "passa já ao posto seguinte"
+          }
+        },
+        {
+          id: "x2-box",
+          title: "Posto 5 · Step-up",
+          log: true,
+          circuit: true,
+          sets: 1,
+          kgLabel: "Carga (kg, se usares)",
+          repsLabel: "Reps",
+          main: {
+            name: "Step-up na caixa, 10–12 reps (alternadas)",
+            dose: "AMRAP ~20 min · posto 5 · 10–12 reps no total, alternando as pernas",
+            cue: "Caixa estável, passo controlado, joelho alinhado. 10–12 subidas no total. Isto fecha a volta — volta à air bike. Se preferires, usa o wall ball (alternativa).",
+            gif: "box-stepup",
+            rest: "volta ao posto 1"
+          },
+          alt: {
+            name: "Wall ball, 10–12 reps",
+            dose: "AMRAP ~20 min · posto 5 · 10–12 reps",
+            cue: "Agacha e lança à marca, 10–12 reps, bola leve a moderada. Depois volta à air bike.",
+            gif: "wall-ball",
+            rest: "volta ao posto 1"
+          }
+        },
+        {
+          id: "x2-result",
+          title: "Resultado do WOD 2",
+          log: true,
+          logKind: "wod-result",
+          sets: 1,
+          kgLabel: "Voltas",
+          repsLabel: "Tempo (min:s)",
+          logTitle: "Voltas e tempo do circuito",
+          logHint: "Anota as voltas completas e o tempo total do circuito. O bloco do tapete não entra neste tempo.",
+          main: {
+            name: "Voltas e tempo do circuito",
+            dose: "Anota no fim do WOD",
+            cue: "Quando puseres o relógio no 20:00, ou quando parares, escreve as voltas completas e o tempo. Compara com o WOD 1 (5 voltas em 16:30 a 4 dez), sabendo que os postos 2 e 5 são diferentes."
+          }
+        }
+      ]
+    },
+    "3": {
+      label: "WOD 3",
+      lead: "WOD 3 — SkiErg, corda, farmers e caixa (AMRAP ~20 min)",
+      blurb: "Outro circuito só da zona de cross, para não repetires sempre o mesmo. Sem máquinas. Depois do tapete, tantas voltas quanto conseguires em cerca de 20 minutos.",
+      cards: [
+        {
+          id: "x3-ski",
+          title: "Posto 1 · SkiErg",
+          log: true,
+          circuit: true,
+          sets: 1,
+          kgLabel: "kcal / volta",
+          repsLabel: "Segundos (opcional)",
+          main: {
+            name: "SkiErg, 8–10 kcal",
+            dose: "AMRAP ~20 min · posto 1 · 8–10 kcal",
+            cue: "Puxadas longas, ritmo sustentável, 8–10 kcal e passa já à corda de batalha. Se o SkiErg estiver ocupado, usa a air bike.",
+            gif: "ski-erg",
+            rest: "passa já ao posto seguinte"
+          },
+          alt: {
+            name: "Air bike, 8–10 kcal",
+            dose: "AMRAP ~20 min · posto 1 · 8–10 kcal",
+            cue: "Ritmo firme, 8–10 kcal, e passa já à corda de batalha.",
+            gif: "air-bike",
+            rest: "passa já ao posto seguinte"
+          }
+        },
+        {
+          id: "x3-rope",
+          title: "Posto 2 · Corda de batalha",
+          log: true,
+          circuit: true,
+          sets: 1,
+          kgLabel: "—",
+          repsLabel: "Segundos",
+          main: {
+            name: "Corda de batalha, 30–40 s",
+            dose: "AMRAP ~20 min · posto 2 · 30–40 s",
+            cue: "Ondas contínuas, joelho macio, sem encolher os ombros. 30–40 s e passa já aos farmers. Se a corda estiver ocupada, usa mountain climbers.",
+            gif: "battle-rope",
+            rest: "passa já ao posto seguinte"
+          },
+          alt: {
+            name: "Mountain climbers, 16–20 reps (por perna, no total)",
+            dose: "AMRAP ~20 min · posto 2 · 16–20 contactos no total",
+            cue: "Apoio estável, anca controlada, ritmo constante. Depois passa já aos farmers. Se preferires e houver corda de salto, 30–40 s à corda também servem.",
+            gif: "mountain-climber",
+            rest: "passa já ao posto seguinte"
+          }
+        },
+        {
+          id: "x3-farmers",
+          title: "Posto 3 · Farmers",
+          log: true,
+          circuit: true,
+          sets: 1,
+          kgLabel: "Carga (kg, por mão)",
+          repsLabel: "Metros (ida)",
+          main: {
+            name: "Farmers walk, 20–30 m",
+            dose: "AMRAP ~20 min · posto 3 · 20–30 m, carga moderada",
+            cue: "Dois kettlebells ou halteres, ombros baixos, passo curto. 20–30 m (uma ida na relva ou no espaço livre) e passa já à caixa. Se não houver um corredor livre, usa swings com kettlebell (alternativa).",
+            gif: "farmers",
+            rest: "passa já ao posto seguinte"
+          },
+          alt: {
+            name: "Swing com kettlebell, 12–15 reps",
+            dose: "AMRAP ~20 min · posto 3 · 12–15 reps",
+            cue: "Quadril explosivo, costas neutras, 12–15 reps, carga leve a moderada. Depois passa já à caixa.",
+            gif: "kb-swing",
+            rest: "passa já ao posto seguinte"
+          }
+        },
+        {
+          id: "x3-box",
+          title: "Posto 4 · Step-up",
+          log: true,
+          circuit: true,
+          sets: 1,
+          kgLabel: "Carga (kg, se usares)",
+          repsLabel: "Reps",
+          main: {
+            name: "Step-up na caixa, 10–12 reps (alternadas)",
+            dose: "AMRAP ~20 min · posto 4 · 10–12 reps no total, alternando as pernas",
+            cue: "Caixa estável, passo controlado. 10–12 subidas no total e passa já ao remo. Se preferires, usa o wall ball.",
+            gif: "box-stepup",
+            rest: "passa já ao posto seguinte"
+          },
+          alt: {
+            name: "Wall ball, 10–12 reps",
+            dose: "AMRAP ~20 min · posto 4 · 10–12 reps",
+            cue: "Agacha e lança à marca, 10–12 reps, bola leve a moderada. Depois passa já ao remo.",
+            gif: "wall-ball",
+            rest: "passa já ao posto seguinte"
+          }
+        },
+        {
+          id: "x3-row",
+          title: "Posto 5 · Remo",
+          log: true,
+          circuit: true,
+          sets: 1,
+          kgLabel: "kcal / volta",
+          repsLabel: "Segundos (opcional)",
+          main: {
+            name: "Remo, 8–10 kcal",
+            dose: "AMRAP ~20 min · posto 5 · 8–10 kcal",
+            cue: "Passada longa, 8–10 kcal. Isto fecha a volta — volta ao SkiErg. Se o remo estiver ocupado, usa o trenó (ida e volta leve).",
+            gif: "rowing",
+            rest: "volta ao posto 1"
+          },
+          alt: {
+            name: "Trenó na relva, uma ida e volta, leve",
+            dose: "AMRAP ~20 min · posto 5 · 1 ida e volta, carga leve",
+            cue: "Empurra o trenó até ao outro lado e traz de volta, com pouca carga. Depois volta ao SkiErg. A animação é um empurrar de discos — o movimento é o mesmo.",
+            gif: "plate-push",
+            rest: "volta ao posto 1"
+          }
+        },
+        {
+          id: "x3-result",
+          title: "Resultado do WOD 3",
+          log: true,
+          logKind: "wod-result",
+          sets: 1,
+          kgLabel: "Voltas",
+          repsLabel: "Tempo (min:s)",
+          logTitle: "Voltas e tempo do circuito",
+          logHint: "Anota as voltas completas e o tempo total do circuito. O bloco do tapete não entra neste tempo.",
+          main: {
+            name: "Voltas e tempo do circuito",
+            dose: "Anota no fim do WOD",
+            cue: "Quando puseres o relógio no 20:00, ou quando parares, escreve as voltas completas e o tempo."
+          }
+        }
+      ]
+    }
+  };
+
+  function crossWodId() {
+    return ["1", "2", "3"].includes(state.crossWod) ? state.crossWod : "1";
+  }
+
+  function allCrossCards() {
+    const out = [CROSS_RUN];
+    Object.values(CROSS_WODS).forEach((wod) => {
+      (wod.cards || []).forEach((c) => out.push(c));
+    });
+    return out;
+  }
+
+  function crossSessionCards() {
+    const wod = CROSS_WODS[crossWodId()];
+    return [CROSS_RUN].concat((wod && wod.cards) || []);
+  }
+
+  function findCardById(id) {
+    const fromCat = Object.values(activeCatalog()).flat().find((c) => c && c.id === id);
+    if (fromCat) return fromCat;
+    const fromCross = allCrossCards().find((c) => c && c.id === id);
+    if (fromCross) return fromCross;
+    return BOXE_CARDS.find((c) => c && c.id === id) || null;
+  }
+
+  function picksPayload() {
+    const picks = Object.assign({}, state.pick);
+    picks.__crossWod = crossWodId();
+    return picks;
+  }
+
+  function applyPicksFromCloud(picks, target) {
+    const p = Object.assign({}, picks && typeof picks === "object" ? picks : {});
+    const wod = String(p.__crossWod || "1");
+    delete p.__crossWod;
+    target.pick = p;
+    target.crossWod = ["1", "2", "3"].includes(wod) ? wod : "1";
+  }
 
   function isBoxeCard(id) {
     return id === "boxe-1" || id === "boxe-2";
@@ -2576,12 +3070,13 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     const done = finishedStrengthSessions(week);
     const labels = { a: "A", b: "B", c: "C" };
     const names = done.map((s) => labels[s]).join(" e ");
-    const sessWord = week === "4" ? "sessões" : "sessões de musculação";
+    const sessWord = week === "4" ? "sessões A/B/C" : "sessões de musculação";
     const muscle = done.length
       ? `${done.length} de 2 ${sessWord} feitas (${names})`
       : `0 de 2 ${sessWord} feitas`;
+    const cross = getFinishedSession(week, "cross") ? "Cross feito" : "Cross por fazer";
     const boxe = boxeLoggedCount(week);
-    return `${muscle} · ${boxe} de 1–2 aulas de boxe`;
+    return `${muscle} · ${cross} · ${boxe} de 1–2 aulas de boxe`;
   }
 
   function weekObjectiveHtml() {
@@ -2594,7 +3089,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       return `<aside class="callout info" id="week-objective">
       <p class="lead">Objetivo desta semana: perda de gordura — cardio, HIIT e circuitos</p>
       <p class="week-progress" id="week-progress"><strong>Esta semana:</strong> ${esc(weekProgressText(state.week))}</p>
-      <p>O foco passou a ser perder gordura, não subir cargas. Cada sessão de ~40 min começa por 12–15 min de intervalos no tapete e segue um circuito metabólico com cargas leves e muitas repetições (12–20). Esta semana prefere ${esc(pair)};${reserveTxt} Mantém 1–2 aulas de boxe, quando a aula calhar. Se quiseres, experimenta também uma aula de cycling na TTF, num dia de folga ou em vez do treino de reserva. Sauna e banho de gelo no fim são opcionais e ficam de fora dos 40 minutos.</p>
+      <p>O foco passou a ser perder gordura, não subir cargas. Os WOD da zona de cross estão no separador Cross: circuitos só com air bike, remo, SkiErg, trenó, pneus, kettlebell, wall ball, caixa e cordas — sem máquinas (essas ficam nos Treinos A, B e C). Esta semana prefere ${esc(pair)};${reserveTxt} Mantém 1–2 aulas de boxe, quando a aula calhar. Se quiseres, experimenta também uma aula de cycling na TTF, num dia de folga ou em vez do treino de reserva. Sauna e banho de gelo no fim são opcionais e ficam de fora dos 40 minutos.</p>
     </aside>`;
     }
     return `<aside class="callout info" id="week-objective">
@@ -2612,6 +3107,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     if (tab === "b") return cat.treinoB || [];
     if (tab === "c") return cat.treinoC || [];
     if (tab === "boxe") return BOXE_CARDS;
+    if (tab === "cross") return crossSessionCards();
     if (tab === "d") return state.dayD === "z2" ? (cat.diaDZ2 || []) : (cat.diaDMetcon || []);
     return cat.alongamentos || [];
   }
@@ -2626,9 +3122,9 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
 
   function setCount(week, id) {
     if (!isLogCard(id)) return 0;
-    const fixedCard = Object.values(activeCatalog()).flat().find((c) => c && c.id === id);
+    const fixedCard = findCardById(id);
     if (fixedCard && Number(fixedCard.sets) > 0) return Number(fixedCard.sets);
-    if (fixedCard && fixedCard.logKind === "run") return 1;
+    if (fixedCard && (fixedCard.logKind === "run" || fixedCard.logKind === "wod-result" || fixedCard.logKind === "marker")) return 1;
     if (ARM_IDS.has(id) || isSupersetCard(id)) return 2;
     const meta = planMeta();
     const base = (meta && meta.sets) ? meta.sets : 3;
@@ -2730,7 +3226,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       if (WEEKS.includes(s.week)) next.week = s.week;
       if (TABS.includes(s.tab)) next.tab = s.tab;
       next.dayD = s.day_d === "metcon" ? "metcon" : "z2";
-      if (s.picks && typeof s.picks === "object") next.pick = s.picks;
+      if (s.picks && typeof s.picks === "object") applyPicksFromCloud(s.picks, next);
     }
     const currentWeek = weekByDate();
     if (Number(next.week) < Number(currentWeek)) next.week = currentWeek;
@@ -2901,7 +3397,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       week: state.week,
       tab: state.tab,
       day_d: state.dayD,
-      picks: state.pick,
+      picks: picksPayload(),
       updated_at: new Date().toISOString(),
     });
     if (error) {
@@ -3075,7 +3571,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       if (!row || typeof row !== "object") continue;
       const [week, session] = key.split(":");
       const sess = row.session || session;
-      if (!week || !["a", "b", "c"].includes(sess)) continue;
+      if (!week || !FINISH_TABS.includes(sess)) continue;
       sessionRows.push({
         user_id: user.id,
         week,
@@ -3099,7 +3595,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       week: state.week,
       tab: state.tab,
       day_d: state.dayD,
-      picks: state.pick,
+      picks: picksPayload(),
       updated_at: new Date().toISOString(),
     });
     if (error) { setSync("error", "Erro ao importar"); console.error(error); return false; }
@@ -3111,6 +3607,29 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     const tab = state.tab;
     const meta = planMeta();
     const ownVariant = WEEK_VARIANTS[state.week];
+    if (tab === "cross") {
+      const id = crossWodId();
+      const wod = CROSS_WODS[id];
+      const buttons = ["1", "2", "3"].map((w) => {
+        const item = CROSS_WODS[w];
+        const pressed = w === id ? "true" : "false";
+        return `<button type="button" data-cross-wod="${w}" aria-pressed="${pressed}">${esc(item.label)}</button>`;
+      }).join("");
+      return `
+        <aside class="callout info">
+          <p class="lead">${esc(wod.lead)}</p>
+          <p>${esc(wod.blurb)}</p>
+          <p>Começa pelos 12–15 min de intervalos no tapete (1 min a 12 km/h / 1 min a 6,5 km/h). Depois o circuito, só na zona de cross: sem prensa, remada na máquina, chest press ou outras máquinas — essas ficam nos Treinos A, B e C. O WOD dura cerca de 20 minutos; o relógio do circuito começa depois do tapete. Cargas leves. No fim, anota as voltas e o tempo e toca em «Terminar treino».</p>
+        </aside>
+        <dl class="props">
+          <div><dt>Onde</dt><dd>Zona de cross da TTF (relva, cardio e funcional)</dd></div>
+          <div><dt>Duração</dt><dd>12–15 min no tapete + AMRAP de ~20 min</dd></div>
+          <div><dt>Estrutura</dt><dd>5 postos, tantas voltas quanto conseguires</dd></div>
+        </dl>
+        <div class="seg" role="tablist" aria-label="Escolher WOD de cross">
+          ${buttons}
+        </div>`;
+    }
     if (usesDefaultPlan() && ownVariant && ownVariant.meta && ownVariant.meta[tab]) {
       if (tab === "d") {
         const z2 = state.dayD === "z2";
@@ -3331,6 +3850,39 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
         ${rows}
       </div>`;
     }
+    if (card.logKind === "wod-result") {
+      const n = setCount(state.week, card.id) || 1;
+      const sets = getLoadSets(state.week, card.id, side, n);
+      const prev = previousLog(state.week, card.id, side);
+      const roundsLabel = card.kgLabel || "Voltas";
+      const timeLabel = card.repsLabel || "Tempo (min:s)";
+      const hint = card.logHint || "Anota as voltas e o tempo do circuito. O bloco do tapete não entra neste tempo.";
+      const prevLine = (() => {
+        if (!prev) return Number(state.week) > 1 ? `<div class="ref">Sem registo na semana anterior.</div>` : "";
+        const s0 = (prev.sets && prev.sets[0]) || {};
+        const line = formatLoadSets([s0], "wod-result");
+        if (!line) return `<div class="ref">Semana ${esc(prev.week)}: sem dados neste registo.</div>`;
+        const label = prev.week === String(Number(state.week) - 1) ? "Semana anterior" : `Semana ${esc(prev.week)}`;
+        return `<div class="ref">${label}: <strong>${esc(line)}</strong></div>`;
+      })();
+      const rows = sets.map((s, i) => `
+      <div class="set" data-log-card="${esc(card.id)}" data-log-side="${esc(side)}" data-log-index="${i}">
+        <div class="set-n">Registo</div>
+        <label class="field">${esc(roundsLabel)}
+          <input type="text" inputmode="decimal" autocomplete="off" name="kg-${esc(card.id)}-${i}" value="${esc(s.kg)}" data-field="kg" aria-label="${esc(roundsLabel)}">
+        </label>
+        <label class="field">${esc(timeLabel)}
+          <input type="text" inputmode="text" autocomplete="off" name="reps-${esc(card.id)}-${i}" value="${esc(s.reps)}" data-field="reps" aria-label="${esc(timeLabel)}">
+        </label>
+      </div>
+      ${prevLine}`).join("");
+      return `
+      <div class="log">
+        <h4>${esc(card.logTitle || "Voltas e tempo")}</h4>
+        <p class="hint">${esc(hint)}</p>
+        ${rows}
+      </div>`;
+    }
     const n = setCount(state.week, card.id);
     if (!n) return "";
     const sideDef = card[side] || card.main || {};
@@ -3455,12 +4007,12 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       const tab = btn.getAttribute("data-tab");
       btn.hidden = tab && !tabs.includes(tab);
       btn.setAttribute("aria-pressed", tab === state.tab ? "true" : "false");
-      if (tab === "a" || tab === "b" || tab === "c") {
+      if (tab === "a" || tab === "b" || tab === "c" || tab === "cross") {
         const finished = Boolean(getFinishedSession(state.week, tab));
         btn.classList.toggle("suggested", suggested.includes(tab));
         btn.classList.toggle("finished", finished);
         const titles = [];
-        if (suggested.includes(tab)) titles.push("Sessão de força sugerida nesta semana");
+        if (tab !== "cross" && suggested.includes(tab)) titles.push("Sessão de força sugerida nesta semana");
         if (finished) titles.push("Sessão terminada");
         if (titles.length) btn.setAttribute("title", titles.join(" · "));
         else btn.removeAttribute("title");
@@ -3506,16 +4058,16 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       <div class="cards">
         ${cards.map(cardHtml).join("")}
       </div>
-      ${["a","b","c","stretch"].includes(state.tab) ? `<aside class="callout neutral" id="recovery-note">
+      ${["a","b","c","cross","stretch"].includes(state.tab) ? `<aside class="callout neutral" id="recovery-note">
         <p class="lead">Recuperação (opcional)</p>
         <p>Se quiseres, no fim da sessão podes usar a sauna ou o banho de gelo da TTF. Não é obrigatório e não entra nos 40 minutos. Vai com calma, sobretudo se o treino tiver sido puxado.</p>
       </aside>` : ""}
-      ${["a","b","c"].includes(state.tab) ? finishSessionHtml() : ""}`;
+      ${FINISH_TABS.includes(state.tab) ? finishSessionHtml() : ""}`;
     renderToolbar();
   }
 
   function sessionLabel(tab) {
-    return { a: "Treino A", b: "Treino B", c: "Treino C" }[tab] || "treino";
+    return { a: "Treino A", b: "Treino B", c: "Treino C", cross: "Treino Cross" }[tab] || "treino";
   }
 
   function fmtWhen(iso) {
@@ -3531,15 +4083,24 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     });
   }
 
-  function formatLoadSets(sets, isRun) {
+  function formatLoadSets(sets, kind) {
     const rows = (sets || []).filter((s) => s && ((s.kg || "").trim() || (s.reps || "").trim()));
-    if (isRun) {
+    if (kind === true || kind === "run") {
       const s = rows[0] || {};
       const speed = (s.kg || "").trim();
       const minutes = (s.reps || "").trim();
       if (speed && minutes) return `${speed} km/h · ${minutes} min`;
       if (minutes) return `${minutes} min`;
       if (speed) return `${speed} km/h`;
+      return "";
+    }
+    if (kind === "wod-result") {
+      const s = rows[0] || {};
+      const rounds = (s.kg || "").trim();
+      const time = (s.reps || "").trim();
+      if (rounds && time) return `${rounds} voltas · ${time}`;
+      if (rounds) return `${rounds} voltas`;
+      if (time) return time;
       return "";
     }
     return rows.map((s) => {
@@ -3553,7 +4114,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
 
   function buildSessionSummary(week, cards) {
     const { n, total } = countDone(cards);
-    const runCard = cards.find((c) => c && (c.logKind === "run" || c.id === "a-run" || c.id === "b-run" || c.id === "c-run"));
+    const runCard = cards.find((c) => isRunCard(c));
     let run = null;
     if (runCard) {
       const side = sideOf(runCard);
@@ -3573,7 +4134,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
         const side = sideOf(c);
         const count = setCount(week, c.id);
         const sets = getLoadSets(week, c.id, side, count).filter((s) => (s.kg || "").trim() || (s.reps || "").trim());
-        return { id: c.id, name: selectedOf(c).name, side, sets };
+        return { id: c.id, name: selectedOf(c).name, side, sets, logKind: c.logKind || "" };
       })
       .filter((row) => row.sets.length);
     return { items_done: n, items_total: total, run, loads };
@@ -3614,10 +4175,11 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     const duration = rec.duration_min != null ? rec.duration_min : summary.duration_min;
     const when = fmtWhen(rec.finished_at);
     const run = summary.run || null;
-    const runLine = run ? formatLoadSets([{ kg: run.speed, reps: run.minutes }], true) : "";
+    const runLine = run ? formatLoadSets([{ kg: run.speed, reps: run.minutes }], "run") : "";
     const loads = Array.isArray(summary.loads) ? summary.loads : [];
     const loadItems = loads.map((row) => {
-      const line = formatLoadSets(row.sets || [], false);
+      const kind = row.logKind === "wod-result" ? "wod-result" : false;
+      const line = formatLoadSets(row.sets || [], kind);
       return line ? `<li>${esc(row.name)}: ${esc(line)}</li>` : "";
     }).join("");
     const missing = (itemsTotal != null && itemsDone != null && itemsDone < itemsTotal)
@@ -3626,11 +4188,11 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     const notes = (rec.notes || "").trim();
     return `<aside class="callout info" id="finish-session-panel">
       <p class="lead">Parabéns! Terminaste o ${esc(title)} da semana ${esc(state.week)}.</p>
-      <p>Boa sessão. Já conta para o objetivo da semana (2 musculação + 1–2 boxe).${when ? " Registado às " + esc(when) + " (hora de Lisboa)." : ""}</p>
+      <p>Boa sessão. Já conta para o objetivo da semana.${when ? " Registado às " + esc(when) + " (hora de Lisboa)." : ""}</p>
       <dl class="props">
         <div><dt>Feitos</dt><dd>${esc(String(itemsDone ?? "—"))}${itemsTotal != null ? " de " + esc(String(itemsTotal)) : ""} exercícios</dd></div>
-        <div><dt>Duração estimada</dt><dd>${duration != null ? esc(String(duration)) + " min (do primeiro ao último visto ou carga)" : "Não foi possível estimar"}</dd></div>
-        <div><dt>Corrida</dt><dd>${runLine ? esc(runLine) : "Sem registo de velocidade ou minutos"}</dd></div>
+        <div><dt>Duração${state.tab === "cross" ? " do circuito" : " estimada"}</dt><dd>${duration != null ? esc(String(duration)) + (state.tab === "cross" ? " min" : " min (do primeiro ao último visto ou carga)") : "Não foi possível estimar"}</dd></div>
+        <div><dt>Corrida</dt><dd>${runLine ? esc(runLine) : (state.tab === "cross" ? "Tapete não registado (não entra no tempo do circuito)" : "Sem registo de velocidade ou minutos")}</dd></div>
       </dl>
       ${loadItems ? `<p><strong>Cargas registadas</strong></p><ul class="loads-list">${loadItems}</ul>` : "<p>Não há cargas registadas nesta sessão.</p>"}
       ${notes ? `<p><strong>Notas:</strong> ${esc(notes)}</p>` : ""}
@@ -3642,7 +4204,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   }
 
   async function finishSession() {
-    if (!user || !["a", "b", "c"].includes(state.tab)) return;
+    if (!user || !FINISH_TABS.includes(state.tab)) return;
     const cards = sessionCards();
     const notesEl = document.getElementById("finish-notes");
     const notes = notesEl ? String(notesEl.value || "").trim() : "";
@@ -3686,7 +4248,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   }
 
   async function undoFinishSession() {
-    if (!user || !["a", "b", "c"].includes(state.tab)) return;
+    if (!user || !FINISH_TABS.includes(state.tab)) return;
     if (!window.confirm("Anular o término deste treino? Os vistos e as cargas mantêm-se.")) return;
     setSync("saving", "A guardar…");
     const { error } = await supabase.from("plan_sessions").delete()
@@ -3718,6 +4280,11 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   }
   function setDayD(value) {
     state.dayD = value === "metcon" ? "metcon" : "z2";
+    scheduleSettings();
+    renderSession();
+  }
+  function setCrossWod(value) {
+    state.crossWod = ["1", "2", "3"].includes(value) ? value : "1";
     scheduleSettings();
     renderSession();
   }
@@ -4137,6 +4704,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     if (t.dataset.week) { setWeek(t.dataset.week); return; }
     if (t.dataset.tab) { setTab(t.dataset.tab); return; }
     if (t.dataset.dayd) { setDayD(t.dataset.dayd); return; }
+    if (t.dataset.crossWod) { setCrossWod(t.dataset.crossWod); return; }
     if (t.dataset.pick) { setPick(t.dataset.pick, t.dataset.side); return; }
     if (t.dataset.toggle) {
       const pressed = t.getAttribute("aria-pressed") === "true";
@@ -4253,7 +4821,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   if (installHint && isStandalone) installHint.hidden = true;
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js?v=10", { scope: "./" }).catch((err) => console.warn("SW", err));
+    navigator.serviceWorker.register("./sw.js?v=11", { scope: "./" }).catch((err) => console.warn("SW", err));
   }
 
   window.__treino = { supabase, onSignedIn, generatePlan, isMarioEmail, marioProfilePayload, translateAuthError, signUpViaFunction, getState: () => state, BOXE_CARDS };
