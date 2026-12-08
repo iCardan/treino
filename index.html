@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ttf-build v11 2026-12-04 cross -->
+<!-- ttf-build v12 2026-12-08 block2 -->
 <html lang="pt-PT">
 <head>
   <base href="/treino/">
@@ -647,7 +647,7 @@ button.btn.linkish {
   <div id="auth-screen" class="auth-screen" hidden>
     <div class="auth-card">
       <p class="gym">Ginásio TTF Maia</p>
-      <p class="kicker">Personal trainer · bloco 1</p>
+      <p class="kicker">Personal trainer · blocos 1 e 2</p>
       <h1>Plano de treino</h1>
       <p class="lede" id="auth-lede">Entra com o teu email e uma palavra-passe. A sessão fica guardada neste telemóvel até carregares em «Sair».</p>
       <form id="auth-form" action="#" method="post">
@@ -777,17 +777,18 @@ button.btn.linkish {
       <p class="auth-msg" id="pw-msg"></p>
     </form>
     <p class="gym">Ginásio TTF Maia</p>
-    <p class="kicker">Personal trainer · bloco 1</p>
-    <h1>Plano de treino — 4 semanas</h1>
-    <p class="lede">Dois treinos de corpo inteiro e uma ou duas aulas de boxe por semana, sem dias fixos, no ginásio TTF Maia. Cada sessão de musculação cabe em cerca de 40 minutos: começa por 12–15 minutos de intervalos no tapete e segue um circuito de força. Objetivo: perda de peso e melhor condição física, com esforço a cerca de 70% (RPE&nbsp;7). Cada exercício tem a animação no próprio cartão, uma checklist e, nos exercícios de força, um registo de cargas — tudo guardado na nuvem e sincronizado entre dispositivos.</p>
+    <p class="kicker">Personal trainer · blocos 1 e 2</p>
+    <h1>Plano de treino — 8 semanas</h1>
+    <p class="lede">Bloco 2 (8 dez a 4 jan): duas sessões Cross (tapete + WOD só da zona de cross) e uma aula de boxe por semana, sem dias fixos. O bloco 1 (semanas 1–4) tinha dois treinos de corpo inteiro e uma ou duas aulas de boxe. Tudo no ginásio TTF Maia. Cada sessão de musculação cabe em cerca de 40 minutos: começa por 12–15 minutos de intervalos no tapete e segue um circuito de força. Objetivo: perda de peso e melhor condição física, com esforço a cerca de 70% (RPE&nbsp;7). Cada exercício tem a animação no próprio cartão, uma checklist e, nos exercícios de força, um registo de cargas — tudo guardado na nuvem e sincronizado entre dispositivos.</p>
     <ul class="metrics">
-      <li><span class="val">2 + 1–2</span><span class="lab">Por semana</span><span class="det">Musculação + boxe, sem dias fixos</span></li>
+      <li><span class="val">2 + 1</span><span class="lab">Por semana (bloco 2)</span><span class="det">Cross + boxe, sem dias fixos</span></li>
       <li><span class="val">RPE 7</span><span class="lab">Esforço alvo</span><span class="det">Ficam 2–3 repetições em reserva</span></li>
-      <li><span class="val">4 sem.</span><span class="lab">Duração deste bloco</span><span class="det">10 nov. a 7 dez. 2026</span></li>
+      <li><span class="val">8 sem.</span><span class="lab">Dois blocos de 4 semanas</span><span class="det">10 nov. a 4 jan.</span></li>
       <li><span class="val">40 min</span><span class="lab">Duração da musculação</span><span class="det">Tapete + circuito de força</span></li>
     </ul>
   </header>
   <main class="wrap">
+    <div id="weigh-root"></div>
     <aside class="callout warn">
       <p class="lead">Começa com prudência</p>
       <p>Tens uma base sólida (10 anos de CrossFit, futebol e natação), mas a pausa dos últimos anos pede um regresso gradual. As sessões de musculação estão cortadas a cerca de 40 minutos: 12–15 min de intervalos no tapete (o aquecimento já vai incluído) e um circuito de força com descanso curto. O boxe, 1 a 2 vezes por semana, completa o condicionamento. O bloco corre a cerca de 70% do esforço, com RPE 7: no final de cada série ainda conseguias fazer mais 2 ou 3 repetições com boa técnica. Se sentires dor articular (joelho, ombro, costas), para e troca para a alternativa do cartão, quando existir.</p>
@@ -896,7 +897,7 @@ button.btn.linkish {
 
     <section class="block" id="sessoes" aria-labelledby="sessoes-titulo">
       <h2 id="sessoes-titulo">Sessões, animações e checklist</h2>
-      <p class="caption">As animações abrem no próprio cartão. Cada sessão começa pelos intervalos no tapete (12–15 min, com os primeiros minutos fáceis a aquecer) e segue um circuito de 4 postos × 3 rondas. O ombro/core no fim é opcional. Objetivo da semana: 2 musculação + 1–2 boxe, sem dias fixos. Os alongamentos são opcionais, se ainda tiveres tempo.</p>
+      <p class="caption">As animações abrem no próprio cartão. Cada sessão começa pelos intervalos no tapete (12–15 min, com os primeiros minutos fáceis a aquecer) e segue um circuito de 4 postos × 3 rondas. O ombro/core no fim é opcional. Objetivo da semana: no bloco 1, 2 musculação + 1–2 boxe; no bloco 2 (semanas 5–8), 2 sessões Cross + 1 boxe, sem dias fixos. Os alongamentos são opcionais, se ainda tiveres tempo.</p>
       <div class="toolbar-actions">
         <button type="button" class="btn" id="export-registo">Exportar registo</button>
         <button type="button" class="btn ghost" id="import-registo">Importar registo</button>
@@ -907,6 +908,10 @@ button.btn.linkish {
           <button type="button" data-week="2" aria-pressed="false">Semana 2 · 16–22 nov</button>
           <button type="button" data-week="3" aria-pressed="false">Semana 3 · 23–29 nov</button>
           <button type="button" data-week="4" aria-pressed="false">Semana 4 · 30 nov–7 dez</button>
+          <button type="button" data-week="5" aria-pressed="false">Semana 5 · 8–14 dez</button>
+          <button type="button" data-week="6" aria-pressed="false">Semana 6 · 15–21 dez</button>
+          <button type="button" data-week="7" aria-pressed="false">Semana 7 · 22–28 dez</button>
+          <button type="button" data-week="8" aria-pressed="false">Semana 8 · 29 dez–4 jan</button>
         </div>
         <div class="seg" role="tablist" aria-label="Sessão">
           <button type="button" data-tab="warmup" aria-pressed="false">Aquecimento</button>
@@ -929,7 +934,7 @@ button.btn.linkish {
     </section>
   </main>
   <footer class="site wrap">
-    <p>Plano pessoal para o ginásio TTF Maia · bloco de 10 de novembro a 7 de dezembro de 2026. O registo fica na tua conta e acompanha-te em qualquer dispositivo.</p>
+    <p>Plano pessoal para o ginásio TTF Maia · blocos de 10 de novembro de 2026 a 4 de janeiro de 2027. O registo fica na tua conta e acompanha-te em qualquer dispositivo.</p>
   </footer>
   <button type="button" id="to-top">Voltar ao topo</button>
   <input type="file" id="import-file" accept="application/json,.json" hidden>
@@ -1164,9 +1169,11 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
 </script>
   <script>
 (() => {
-  const WEEKS = ["1", "2", "3", "4"];
+  const WEEKS = ["1", "2", "3", "4", "5", "6", "7", "8"];
   const TABS = ["warmup", "a", "b", "c", "cross", "boxe", "d", "stretch"];
   const FINISH_TABS = ["a", "b", "c", "cross"];
+  const SESSION_KEYS = ["a", "b", "c", "cross", "cross1", "cross2"];
+  const BLOCK2_WEEKS = ["5", "6", "7", "8"];
   const MAIN_VOLUME = new Set([
     "a-squat", "a-pulldown", "a-press", "b-lunge", "c-bulgarian",
   ]);
@@ -1179,7 +1186,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     "b-bike-w4", "b-wall-w4",
     "c-run", "c-bulgarian", "c-incline", "c-row", "c-arms", "c-lateral", "c-sc",
     "c-hinge-w4", "c-pull-w4", "c-arms-w4", "c-sc-w4",
-    "x-run",
+    "x-run", "x-run1", "x-run2",
     "x1-bike", "x1-sled", "x1-row", "x1-swing", "x1-wall", "x1-result",
     "x2-bike", "x2-tire", "x2-row", "x2-swing", "x2-box", "x2-result",
     "x3-ski", "x3-rope", "x3-farmers", "x3-box", "x3-row", "x3-result",
@@ -1191,7 +1198,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
      Os exercícios principais mantêm o mesmo id em todas as semanas (para comparar cargas).
      Cada semana troca finishers e acessórios: os cartões novos têm ids novos.
      Uma semana sem entrada própria herda a variação da semana anterior mais próxima. */
-  const WEEK_DATES = { "1": "10–15 nov", "2": "16–22 nov", "3": "23–29 nov", "4": "30 nov–7 dez" };
+  const WEEK_DATES = { "1": "10–15 nov", "2": "16–22 nov", "3": "23–29 nov", "4": "30 nov–7 dez", "5": "8–14 dez", "6": "15–21 dez", "7": "22–28 dez", "8": "29 dez–4 jan" };
   const WEEK_VARIANTS = {
   "2": {
     "notes": {
@@ -2419,6 +2426,10 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
 
   function weekByDate() {
     const t = todayISO();
+    if (t >= "2026-12-29") return "8";
+    if (t >= "2026-12-22") return "7";
+    if (t >= "2026-12-15") return "6";
+    if (t >= "2026-12-08") return "5";
     if (t >= "2026-11-30") return "4";
     if (t >= "2026-11-23") return "3";
     if (t >= "2026-11-16") return "2";
@@ -2431,6 +2442,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     tab: "a",
     dayD: "z2",
     crossWod: "1",
+    crossSlot: "1",
     pick: {},
     done: {},
     loads: {},
@@ -2479,6 +2491,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   }
 
   function availableTabs() {
+    if (usesDefaultPlan() && isBlock2(state.week)) return ["cross", "boxe", "stretch"];
     const meta = planMeta();
     const tabs = ["warmup", "a"];
     const days = meta && !usesDefaultPlan() ? Number(meta.daysPerWeek) || 3 : 4;
@@ -2504,6 +2517,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       tab: TABS.includes(raw.tab) ? raw.tab : "a",
       dayD: raw.dayD === "metcon" ? "metcon" : "z2",
       crossWod: ["1", "2", "3"].includes(raw.crossWod) ? raw.crossWod : "1",
+      crossSlot: raw.crossSlot === "2" ? "2" : "1",
       pick: raw.pick && typeof raw.pick === "object" ? raw.pick : {},
       done: raw.done && typeof raw.done === "object" ? raw.done : {},
       loads: raw.loads && typeof raw.loads === "object" ? raw.loads : {},
@@ -2988,12 +3002,160 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     }
   };
 
+  /* ---------- Bloco 2 (semanas 5–8): Cross é o caminho principal ---------- */
+  const BLOCK2 = {
+    "5": {
+      wods: { "1": "1", "2": "2" },
+      swaps: [],
+      light: false,
+      focus: "Semana 5 · arranque do bloco 2: tapete 1/1 a 12 / 6,5 km/h e dois WOD de cross.",
+      varNote: "Esta semana os postos são os de base, sem trocas.",
+    },
+    "6": {
+      wods: { "1": "3", "2": "1" },
+      swaps: ["x1-bike", "x2-bike", "x3-ski", "x1-swing", "x2-swing", "x3-farmers"],
+      light: false,
+      focus: "Semana 6 · tapete 1/1 a 12,5 / 6,5 km/h, com a bike/SkiErg e o swing/farmers trocados em relação à semana 5.",
+      varNote: "Variação leve desta semana: bike ↔ SkiErg, swing ↔ slam ball e farmers ↔ swing.",
+    },
+    "7": {
+      wods: { "1": "2", "2": "3" },
+      swaps: ["x1-sled", "x1-wall", "x2-tire", "x2-box", "x3-rope", "x3-box"],
+      light: false,
+      focus: "Semana 7 · tapete 30\"/30\" a 13 / 7 km/h, com trenó, pneu, corda de batalha e caixa trocados.",
+      varNote: "Variação leve desta semana: trenó ↔ corda de batalha, pneu ↔ trenó, wall ball ↔ step-up.",
+    },
+    "8": {
+      wods: { "1": "1", "2": "2" },
+      swaps: [],
+      light: true,
+      focus: "Semana 8 · Natal e fim de ano, mais leve: pirâmide no tapete a 12 km/h e dois WOD sem pressa.",
+      varNote: "Semana leve: sem trocas de postos, ritmo RPE 6.",
+    },
+  };
+
+  function isBlock2(week) { return BLOCK2_WEEKS.includes(week == null ? state.week : week); }
+  function crossSlot() { return state.crossSlot === "2" ? "2" : "1"; }
+  function curSession() {
+    return state.tab === "cross" && isBlock2(state.week) ? "cross" + crossSlot() : state.tab;
+  }
+
+  const CROSS_RUN_SPECS = {
+    "5": {
+      name: "Corrida 1 min / caminhada 1 min (12 / 6,5 km/h)",
+      dose: "14 minutos no tapete",
+      speed: "12 km/h",
+      protocol: [
+        "0–3 min: caminhada ou trote muito fácil, cerca de 6,5 km/h, inclinação 0–1%, RPE 3–4.",
+        "5 × (1 min a 12 km/h, 0–1%, RPE 6–7 / 1 min a 6,5 km/h).",
+        "Último 1 min: caminhada fácil, para transitar para o WOD."
+      ],
+      alt: [
+        "3 min fácil, ritmo de conversa.",
+        "5 × (1 min mais forte, RPE 6–7 / 1 min muito fácil).",
+        "1 min fácil."
+      ],
+    },
+    "6": {
+      name: "Corrida 1 min / caminhada 1 min (12,5 / 6,5 km/h)",
+      dose: "14 minutos no tapete",
+      speed: "12,5 km/h",
+      protocol: [
+        "0–3 min: caminhada ou trote muito fácil, cerca de 6,5 km/h, inclinação 0–1%, RPE 3–4.",
+        "5 × (1 min a 12,5 km/h, 0–1%, RPE 6–7 / 1 min a 6,5 km/h).",
+        "Último 1 min: caminhada fácil, para transitar para o WOD."
+      ],
+      alt: [
+        "3 min fácil, ritmo de conversa.",
+        "5 × (1 min mais forte, RPE 6–7 / 1 min muito fácil).",
+        "1 min fácil."
+      ],
+    },
+    "7": {
+      name: "Corrida 30\" / caminhada 30\" (13 / 7 km/h)",
+      dose: "14 minutos no tapete",
+      speed: "13 km/h",
+      protocol: [
+        "0–3 min: caminhada ou trote muito fácil, cerca de 7 km/h, inclinação 0–1%, RPE 3–4.",
+        "10 × (30\" a 13 km/h, 0–1%, RPE 6–7 / 30\" a 7 km/h) = 10 minutos.",
+        "Último 1 min: caminhada fácil, para transitar para o WOD."
+      ],
+      alt: [
+        "3 min fácil, ritmo de conversa.",
+        "10 × (30\" mais forte, RPE 6–7 / 30\" muito fácil).",
+        "1 min fácil."
+      ],
+    },
+    "8": {
+      name: "Pirâmide 1-2-3-2-1 min a 12 km/h (recuperação 1 min)",
+      dose: "15 minutos no tapete (semana leve)",
+      speed: "12 km/h",
+      protocol: [
+        "0–2 min: caminhada ou trote muito fácil, cerca de 6,5 km/h, RPE 3–4.",
+        "1 min a 12 km/h, 1 min a 6,5 km/h.",
+        "2 min a 12 km/h, 1 min a 6,5 km/h.",
+        "3 min a 12 km/h, 1 min a 6,5 km/h.",
+        "2 min a 12 km/h, 1 min a 6,5 km/h.",
+        "1 min a 12 km/h e caminhada fácil a seguir, para transitar para o WOD."
+      ],
+      alt: [
+        "2 min fácil.",
+        "Esforços de 1-2-3-2-1 min, RPE 6, com 1 min muito fácil entre cada esforço.",
+        "Caminha ou pedala fácil 1 min no fim."
+      ],
+    },
+  };
+
+  function crossRunFor(week, slot) {
+    const spec = CROSS_RUN_SPECS[week] || CROSS_RUN_SPECS["5"];
+    const light = week === "8";
+    const rpe = light ? "RPE 6 (semana de Natal, mais leve)" : "RPE 6–7 (ainda controlas a respiração)";
+    return {
+      id: `x-run${slot}`,
+      title: "Intervalos no tapete",
+      log: true,
+      logKind: "run",
+      sets: 1,
+      main: {
+        name: spec.name,
+        dose: spec.dose,
+        cue: `Faz este bloco no tapete antes do WOD de cross. Mantém ${rpe}; não é para ir mais depressa do que o indicado. Se os joelhos ou o fôlego queixarem, baixa 0,5–1 km/h na parte rápida ou troca por caminhada rápida em inclinação (4–6%). Passo curto, sem bater o calcanhar com força. No registo: velocidade da parte rápida (km/h) e minutos totais no tapete. O tempo do WOD conta-se à parte — o relógio do circuito começa só depois deste bloco. Se o tapete estiver ocupado, usa a alternativa: o mesmo relógio no SkiErg ou na air bike.`,
+        protocol: spec.protocol
+      },
+      alt: {
+        name: "O mesmo relógio no SkiErg ou na air bike",
+        dose: spec.dose.replace("no tapete", "no SkiErg ou na air bike"),
+        cue: "Mesma estrutura de tempos, no SkiErg ou na air bike (o que estiver livre): esforços a RPE 6–7 e recuperações muito fáceis, sem sprintar. Isto substitui o bloco do tapete, não se acrescenta no fim. No registo, escreve os minutos e, em vez de km/h, a nota «SkiErg» ou «bike».",
+        protocol: spec.alt,
+        gif: "ski-erg"
+      }
+    };
+  }
+
+  function crossWodCardsFor(week, wodId) {
+    const wod = CROSS_WODS[wodId];
+    const cfg = BLOCK2[week];
+    const swaps = new Set((cfg && cfg.swaps) || []);
+    return (wod.cards || []).map((card) => {
+      if (!swaps.has(card.id) || !card.main || !card.alt) return card;
+      const c = JSON.parse(JSON.stringify(card));
+      const m = c.main; c.main = c.alt; c.alt = m;
+      const prefix = String(c.title).split(" · ")[0];
+      c.title = `${prefix} · ${String(c.main.name).split(",")[0]}`;
+      c.kgLabel = "Carga ou nota (opcional)";
+      c.repsLabel = "Reps, segundos ou kcal";
+      c.swapped = true;
+      return c;
+    });
+  }
+
   function crossWodId() {
+    if (isBlock2(state.week)) return BLOCK2[state.week].wods[crossSlot()];
     return ["1", "2", "3"].includes(state.crossWod) ? state.crossWod : "1";
   }
 
   function allCrossCards() {
-    const out = [CROSS_RUN];
+    const out = [CROSS_RUN, crossRunFor("5", "1"), crossRunFor("5", "2")];
     Object.values(CROSS_WODS).forEach((wod) => {
       (wod.cards || []).forEach((c) => out.push(c));
     });
@@ -3001,8 +3163,48 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   }
 
   function crossSessionCards() {
+    if (isBlock2(state.week)) {
+      const wodId = crossWodId();
+      return [crossRunFor(state.week, crossSlot())].concat(crossWodCardsFor(state.week, wodId));
+    }
     const wod = CROSS_WODS[crossWodId()];
     return [CROSS_RUN].concat((wod && wod.cards) || []);
+  }
+
+  function crossPrevResult(week, wodId) {
+    const id = `x${wodId}-result`;
+    const idx = WEEKS.indexOf(week);
+    for (let i = idx - 1; i >= 0; i--) {
+      const sets = state.loads[loadKey(WEEKS[i], id, "main")];
+      const s = Array.isArray(sets) ? sets[0] : null;
+      if (s && ((s.kg || "").trim() || (s.reps || "").trim())) {
+        return { week: WEEKS[i], rounds: (s.kg || "").trim(), time: (s.reps || "").trim() };
+      }
+    }
+    if (wodId === "1") return { week: "4", rounds: "5", time: "16:30", fixed: true };
+    return null;
+  }
+
+  function crossGoalHtml(week, wodId) {
+    const prev = crossPrevResult(week, wodId);
+    const light = Boolean(BLOCK2[week] && BLOCK2[week].light);
+    if (!prev) {
+      return `<p><strong>Referência:</strong> primeira vez neste WOD. Faz as voltas que conseguires, sem sprintar, e anota as voltas e o tempo — passa a ser a tua referência.</p>`;
+    }
+    const when = prev.fixed ? "4 dez" : `semana ${prev.week}`;
+    const rounds = parseDecimal(prev.rounds);
+    const last = `${prev.rounds || "—"} voltas${prev.time ? " em " + prev.time : ""}`;
+    if (light) {
+      return `<p><strong>Referência (${esc(when)}):</strong> ${esc(last)}. <strong>Objetivo desta semana leve:</strong> igualar este resultado com RPE 6–7. Se te sentires bem, mais 1 volta; se não, está tudo bem.</p>`;
+    }
+    const goal = rounds != null
+      ? `${rounds + 1} voltas, ou as mesmas ${rounds} voltas em menos de ${prev.time || "o tempo anterior"}`
+      : "mais 1 volta, ou o mesmo número de voltas em menos tempo";
+    return `<p><strong>Referência (${esc(when)}):</strong> ${esc(last)}. <strong>Objetivo:</strong> ${esc(goal)}.</p>`;
+  }
+
+  function crossFinishedCount(week) {
+    return ["cross1", "cross2"].filter((s) => getFinishedSession(week, s)).length;
   }
 
   function findCardById(id) {
@@ -3015,16 +3217,20 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
 
   function picksPayload() {
     const picks = Object.assign({}, state.pick);
-    picks.__crossWod = crossWodId();
+    picks.__crossWod = ["1", "2", "3"].includes(state.crossWod) ? state.crossWod : "1";
+    picks.__crossSlot = crossSlot();
     return picks;
   }
 
   function applyPicksFromCloud(picks, target) {
     const p = Object.assign({}, picks && typeof picks === "object" ? picks : {});
     const wod = String(p.__crossWod || "1");
+    const slot = String(p.__crossSlot || "1");
     delete p.__crossWod;
+    delete p.__crossSlot;
     target.pick = p;
     target.crossWod = ["1", "2", "3"].includes(wod) ? wod : "1";
+    target.crossSlot = slot === "2" ? "2" : "1";
   }
 
   function isBoxeCard(id) {
@@ -3067,6 +3273,12 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   }
 
   function weekProgressText(week) {
+    if (isBlock2(week)) {
+      const n = crossFinishedCount(week);
+      const boxe = boxeLoggedCount(week);
+      const min = week === "8" ? " (mínimo de Natal: 2)" : "";
+      return `${n} de 2 sessões Cross feitas${min} · ${boxe} de 1 aula de boxe`;
+    }
     const done = finishedStrengthSessions(week);
     const labels = { a: "A", b: "B", c: "C" };
     const names = done.map((s) => labels[s]).join(" e ");
@@ -3080,6 +3292,17 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   }
 
   function weekObjectiveHtml() {
+    if (isBlock2(state.week)) {
+      const cfg = BLOCK2[state.week];
+      const xmas = state.week === "8"
+        ? " É a semana de Natal e fim de ano: o mínimo são as 2 sessões Cross (mesmo curtas); a aula de boxe fica para se der jeito."
+        : "";
+      return `<aside class="callout info" id="week-objective">
+      <p class="lead">Bloco 2 · Semana ${esc(state.week)} (${esc(WEEK_DATES[state.week])}): Cross é o caminho principal</p>
+      <p class="week-progress" id="week-progress"><strong>Esta semana:</strong> ${esc(weekProgressText(state.week))}</p>
+      <p>${esc(cfg.focus)} Duas sessões Cross (tapete + WOD, cerca de 40 min) e uma aula de boxe, quando a aula calhar, registada no separador Boxe.${esc(xmas)} Os WOD são só da zona de cross, sem máquinas, e o objetivo é mais 1 volta ou menos tempo do que da última vez — sem subir cargas. Os Treinos A, B e C ficam guardados nas semanas 1–4 (bloco 1). Sauna e banho de gelo no fim são opcionais e ficam de fora dos 40 minutos.</p>
+    </aside>`;
+    }
     const sug = suggestedStrengthTabs(state.week);
     const labels = { a: "Treino A", b: "Treino B", c: "Treino C" };
     const pair = sug.map((t) => labels[t]).join(" e ");
@@ -3304,7 +3527,60 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     return `${get("year")}-${get("month")}-${get("day")}`;
   }
 
+  function isoAddDays(iso, n) {
+    const d = new Date(iso + "T12:00:00Z");
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  function isoWeekday(iso) { return new Date(iso + "T12:00:00Z").getUTCDay(); }
+
+  function renderWeighPanel() {
+    const root = document.getElementById("weigh-root");
+    if (!root) return;
+    const today = todayISO();
+    const rows = [...progressRows].sort((a, b) => String(a.recorded_on).localeCompare(String(b.recorded_on)));
+    const first = rows[0] || null;
+    const last = rows[rows.length - 1] || null;
+    const hasToday = rows.some((r) => String(r.recorded_on).slice(0, 10) === today);
+    const recent = Boolean(last && String(last.recorded_on).slice(0, 10) >= isoAddDays(today, -6));
+    const monday = isoWeekday(today) === 1;
+    const due = !hasToday && (monday || !recent);
+    const lead = due
+      ? (monday ? "Segunda-feira: dia de pesagem" : "Pesagem por fazer")
+      : (hasToday ? "Pesagem de hoje registada" : "Peso e cintura");
+    let lastLine = "Ainda não há registos.";
+    if (last) {
+      const w = last.weight_kg != null ? Number(last.weight_kg) : null;
+      const c = last.waist_cm != null ? Number(last.waist_cm) : null;
+      const fw = first && first.weight_kg != null ? Number(first.weight_kg) : null;
+      lastLine = `Último registo (${fmtDate(last.recorded_on)}): ${fmtNum(w, 1)} kg${c != null ? " · cintura " + fmtNum(c, 1) + " cm" : ""}` +
+        (rows.length > 1 && fw != null ? ` · ${fmtDelta(w, fw, "kg")} desde ${fmtDate(first.recorded_on)}` : "");
+    }
+    const hint = due
+      ? "Pesa-te de manhã, em jejum, e anota o peso (e a cintura, se quiseres). Leva 10 segundos."
+      : "Podes registar a qualquer momento. A pesagem de referência é à segunda-feira de manhã.";
+    root.innerHTML = `<aside class="callout ${due ? "warn" : "info"}" id="weigh-panel">
+      <p class="lead">${esc(lead)}</p>
+      <p>${esc(lastLine)}</p>
+      <p>${esc(hint)}</p>
+      <form id="quick-weigh-form" class="progress-form" action="#">
+        <label class="field">Data
+          <input id="qw-date" type="date" required value="${esc(today)}">
+        </label>
+        <label class="field">Peso (kg)
+          <input id="qw-weight" type="text" inputmode="decimal" required placeholder="ex.: 94,5" autocomplete="off">
+        </label>
+        <label class="field">Cintura (cm, opcional)
+          <input id="qw-waist" type="text" inputmode="decimal" placeholder="ex.: 96" autocomplete="off">
+        </label>
+        <button type="submit" class="btn" id="qw-save">Guardar pesagem</button>
+      </form>
+      <p><a href="#progresso">Ver o histórico completo</a></p>
+    </aside>`;
+  }
+
   function renderProgress() {
+    renderWeighPanel();
     const tbody = document.getElementById("progress-rows");
     const summary = document.getElementById("progress-summary");
     const dateInput = document.getElementById("progress-date");
@@ -3571,7 +3847,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       if (!row || typeof row !== "object") continue;
       const [week, session] = key.split(":");
       const sess = row.session || session;
-      if (!week || !FINISH_TABS.includes(sess)) continue;
+      if (!week || !SESSION_KEYS.includes(sess)) continue;
       sessionRows.push({
         user_id: user.id,
         week,
@@ -3607,6 +3883,36 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     const tab = state.tab;
     const meta = planMeta();
     const ownVariant = WEEK_VARIANTS[state.week];
+    if (tab === "cross" && isBlock2(state.week)) {
+      const cfg = BLOCK2[state.week];
+      const slot = crossSlot();
+      const id = cfg.wods[slot];
+      const wod = CROSS_WODS[id];
+      const buttons = ["1", "2"].map((s) => {
+        const done = getFinishedSession(state.week, "cross" + s) ? " ✓" : "";
+        return `<button type="button" data-cross-slot="${s}" aria-pressed="${s === slot ? "true" : "false"}">Sessão ${s} · WOD ${esc(cfg.wods[s])}${done}</button>`;
+      }).join("");
+      const run = crossRunFor(state.week, slot);
+      const swapped = crossWodCardsFor(state.week, id).filter((c) => c.swapped);
+      const swapTxt = swapped.length
+        ? `<p><strong>Postos trocados esta semana:</strong> ${swapped.map((c) => esc(String(c.title))).join("; ")}. A ordem é sempre a dos números dos postos; se um texto mencionar outro posto, segue a numeração.</p>`
+        : "";
+      return `
+        <div class="seg" role="tablist" aria-label="Sessão Cross da semana">${buttons}</div>
+        <aside class="callout info">
+          <p class="lead">Semana ${esc(state.week)} · sessão ${slot}: ${esc(wod.lead)}</p>
+          <p>${esc(wod.blurb)}</p>
+          ${crossGoalHtml(state.week, id)}
+          <p><strong>Tapete:</strong> ${esc(run.main.name)} — ${esc(run.main.dose)}. Alternativa: o mesmo relógio no SkiErg ou na air bike.</p>
+          <p>${esc(cfg.varNote)} Só zona de cross: sem prensa, remada ou outras máquinas. Cargas leves, sem metas de aumento de carga. Anota as voltas e o tempo no último cartão e toca em «Terminar treino».</p>
+          ${swapTxt}
+        </aside>
+        <dl class="props">
+          <div><dt>Onde</dt><dd>Zona de cross da TTF (relva, cardio e funcional)</dd></div>
+          <div><dt>Duração</dt><dd>cerca de 40 min (12–15 min no tapete + WOD de ~20 min)</dd></div>
+          <div><dt>Meta</dt><dd>+1 volta ou menos tempo do que da última vez</dd></div>
+        </dl>`;
+    }
     if (tab === "cross") {
       const id = crossWodId();
       const wod = CROSS_WODS[id];
@@ -3993,7 +4299,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   function renderToolbar() {
     const tabs = availableTabs();
     if (!tabs.includes(state.tab)) {
-      state.tab = tabs.includes("a") ? "a" : tabs[0];
+      state.tab = tabs.includes("cross") && isBlock2(state.week) ? "cross" : (tabs.includes("a") ? "a" : tabs[0]);
     }
     const meta = planMeta();
     if (!usesDefaultPlan() && meta && meta.defaultDayD && !document.querySelector("[data-dayd][aria-pressed='true']")) {
@@ -4002,18 +4308,20 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     document.querySelectorAll("[data-week]").forEach((btn) => {
       btn.setAttribute("aria-pressed", btn.getAttribute("data-week") === state.week ? "true" : "false");
     });
-    const suggested = Number(state.week) >= 2 ? suggestedStrengthTabs(state.week) : [];
+    const suggested = Number(state.week) >= 2 && !isBlock2(state.week) ? suggestedStrengthTabs(state.week) : [];
     document.querySelectorAll("[data-tab]").forEach((btn) => {
       const tab = btn.getAttribute("data-tab");
       btn.hidden = tab && !tabs.includes(tab);
       btn.setAttribute("aria-pressed", tab === state.tab ? "true" : "false");
       if (tab === "a" || tab === "b" || tab === "c" || tab === "cross") {
-        const finished = Boolean(getFinishedSession(state.week, tab));
+        const b2 = tab === "cross" && isBlock2(state.week);
+        const finished = b2 ? crossFinishedCount(state.week) === 2 : Boolean(getFinishedSession(state.week, tab));
         btn.classList.toggle("suggested", suggested.includes(tab));
         btn.classList.toggle("finished", finished);
         const titles = [];
         if (tab !== "cross" && suggested.includes(tab)) titles.push("Sessão de força sugerida nesta semana");
-        if (finished) titles.push("Sessão terminada");
+        if (b2) titles.push(`${crossFinishedCount(state.week)} de 2 sessões Cross feitas`);
+        else if (finished) titles.push("Sessão terminada");
         if (titles.length) btn.setAttribute("title", titles.join(" · "));
         else btn.removeAttribute("title");
       }
@@ -4042,7 +4350,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     const root = document.getElementById("session-root");
     if (!root) return;
     const allowedTabs = availableTabs();
-    if (!allowedTabs.includes(state.tab)) state.tab = allowedTabs.includes("a") ? "a" : allowedTabs[0];
+    if (!allowedTabs.includes(state.tab)) state.tab = isBlock2(state.week) && allowedTabs.includes("cross") ? "cross" : (allowedTabs.includes("a") ? "a" : allowedTabs[0]);
     const cards = sessionCards();
     const { n, total, optionalTotal } = countDone(cards);
     const reset = n > 0
@@ -4067,7 +4375,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   }
 
   function sessionLabel(tab) {
-    return { a: "Treino A", b: "Treino B", c: "Treino C", cross: "Treino Cross" }[tab] || "treino";
+    return { a: "Treino A", b: "Treino B", c: "Treino C", cross: "Treino Cross", cross1: "Treino Cross (sessão 1)", cross2: "Treino Cross (sessão 2)" }[tab] || "treino";
   }
 
   function fmtWhen(iso) {
@@ -4137,7 +4445,9 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
         return { id: c.id, name: selectedOf(c).name, side, sets, logKind: c.logKind || "" };
       })
       .filter((row) => row.sets.length);
-    return { items_done: n, items_total: total, run, loads };
+    const out = { items_done: n, items_total: total, run, loads };
+    if (state.tab === "cross") out.wod = crossWodId();
+    return out;
   }
 
   async function estimateSessionDuration(week, cards) {
@@ -4156,8 +4466,8 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   }
 
   function finishSessionHtml() {
-    const rec = getFinishedSession(state.week, state.tab);
-    const title = sessionLabel(state.tab);
+    const rec = getFinishedSession(state.week, curSession());
+    const title = sessionLabel(curSession());
     if (!rec) {
       return `<aside class="callout info" id="finish-session-panel">
         <p class="lead">Terminar treino</p>
@@ -4205,6 +4515,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
 
   async function finishSession() {
     if (!user || !FINISH_TABS.includes(state.tab)) return;
+    const sessKey = curSession();
     const cards = sessionCards();
     const notesEl = document.getElementById("finish-notes");
     const notes = notesEl ? String(notesEl.value || "").trim() : "";
@@ -4214,7 +4525,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     const row = {
       user_id: user.id,
       week: state.week,
-      session: state.tab,
+      session: sessKey,
       finished_at: now,
       duration_min: durationMin,
       items_done: summary.items_done,
@@ -4231,9 +4542,9 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       window.alert("Não foi possível guardar o término da sessão. Tenta outra vez.");
       return;
     }
-    state.sessions[sessionKey(state.week, state.tab)] = {
+    state.sessions[sessionKey(state.week, sessKey)] = {
       week: state.week,
-      session: state.tab,
+      session: sessKey,
       finished_at: now,
       duration_min: durationMin,
       items_done: summary.items_done,
@@ -4252,14 +4563,14 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     if (!window.confirm("Anular o término deste treino? Os vistos e as cargas mantêm-se.")) return;
     setSync("saving", "A guardar…");
     const { error } = await supabase.from("plan_sessions").delete()
-      .eq("user_id", user.id).eq("week", state.week).eq("session", state.tab);
+      .eq("user_id", user.id).eq("week", state.week).eq("session", curSession());
     if (error) {
       setSync("error", "Erro ao guardar");
       console.error(error);
       window.alert("Não foi possível anular o término. Tenta outra vez.");
       return;
     }
-    delete state.sessions[sessionKey(state.week, state.tab)];
+    delete state.sessions[sessionKey(state.week, curSession())];
     setSync("saved", "Término anulado");
     const y = window.scrollY;
     renderSession();
@@ -4280,6 +4591,11 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   }
   function setDayD(value) {
     state.dayD = value === "metcon" ? "metcon" : "z2";
+    scheduleSettings();
+    renderSession();
+  }
+  function setCrossSlot(value) {
+    state.crossSlot = value === "2" ? "2" : "1";
     scheduleSettings();
     renderSession();
   }
@@ -4705,6 +5021,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     if (t.dataset.tab) { setTab(t.dataset.tab); return; }
     if (t.dataset.dayd) { setDayD(t.dataset.dayd); return; }
     if (t.dataset.crossWod) { setCrossWod(t.dataset.crossWod); return; }
+    if (t.dataset.crossSlot) { setCrossSlot(t.dataset.crossSlot); return; }
     if (t.dataset.pick) { setPick(t.dataset.pick, t.dataset.side); return; }
     if (t.dataset.toggle) {
       const pressed = t.getAttribute("aria-pressed") === "true";
@@ -4786,6 +5103,24 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     if (ok) document.getElementById("progress-waist").value = waist == null ? "" : document.getElementById("progress-waist").value;
   });
 
+  document.addEventListener("submit", async (ev) => {
+    if (!ev.target || ev.target.id !== "quick-weigh-form") return;
+    ev.preventDefault();
+    const date = document.getElementById("qw-date").value;
+    const weight = parseDecimal(document.getElementById("qw-weight").value);
+    const waistRaw = document.getElementById("qw-waist").value;
+    const waist = waistRaw.trim() ? parseDecimal(waistRaw) : null;
+    if (!date || weight == null || weight <= 0) {
+      window.alert("Indica uma data e um peso válido em kg.");
+      return;
+    }
+    if (waistRaw.trim() && (waist == null || waist <= 0)) {
+      window.alert("A cintura, se a preencheres, deve ser um número em cm.");
+      return;
+    }
+    await saveProgress(date, weight, waist);
+  });
+
   document.addEventListener("click", (ev) => {
     const del = ev.target.closest("[data-progress-del]");
     if (!del) return;
@@ -4821,7 +5156,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   if (installHint && isStandalone) installHint.hidden = true;
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js?v=11", { scope: "./" }).catch((err) => console.warn("SW", err));
+    navigator.serviceWorker.register("./sw.js?v=12", { scope: "./" }).catch((err) => console.warn("SW", err));
   }
 
   window.__treino = { supabase, onSignedIn, generatePlan, isMarioEmail, marioProfilePayload, translateAuthError, signUpViaFunction, getState: () => state, BOXE_CARDS };
