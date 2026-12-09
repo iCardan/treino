@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ttf-build v12 2026-12-08 block2 -->
+<!-- ttf-build v13 2026-12-09 cross-formats -->
 <html lang="pt-PT">
 <head>
   <base href="/treino/">
@@ -2486,6 +2486,8 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
 
   function isLogCard(id) {
     if (LOG_IDS.has(id)) return true;
+    const cross = allCrossCards().find((c) => c && c.id === id);
+    if (cross && cross.log) return true;
     const cat = activeCatalog();
     return Object.values(cat).some((list) => (list || []).some((c) => c && c.id === id && c.log));
   }
@@ -3002,37 +3004,335 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     }
   };
 
-  /* ---------- Bloco 2 (semanas 5–8): Cross é o caminho principal ---------- */
+  /* ---------- Bloco 2 v13: 8 WOD diferentes, formatos variados ----------
+     A semana 5, sessão 1, já foi terminada pelo Mário (9 dez, 15:29 UTC) com o WOD 1 antigo.
+     Essa sessão mantém exatamente o conteúdo antigo (AMRAP do WOD 1). É o único AMRAP do bloco. */
+  const W13_BENCH = "Bench: o circuito original do WOD 1 (air bike, trenó, remo, swing, wall ball), em 5 rondas For Time";
+
+  function w13mv(name, dose, gif, cue, altName, altDose, altGif, altCue) {
+    const card = {
+      title: name.split(",")[0],
+      circuit: true,
+      main: { name, dose, cue },
+      alt: { name: altName, dose: altDose, cue: altCue },
+    };
+    if (gif) card.main.gif = gif;
+    if (altGif) card.alt.gif = altGif;
+    return card;
+  }
+
+  function w13result(id, kgLabel, repsLabel, hint, cue, aWord, bWord) {
+    return {
+      id,
+      title: "Resultado do WOD",
+      log: true,
+      logKind: "wod-result",
+      sets: 1,
+      kgLabel,
+      repsLabel,
+      resultA: aWord || "",
+      resultB: bWord || "",
+      logTitle: "Resultado do WOD",
+      logHint: hint,
+      main: { name: "Resultado do WOD", dose: "Anota no fim do WOD", cue },
+    };
+  }
+
+  function w13wod(o) {
+    const cards = o.moves.map((m, i) => Object.assign({}, m, {
+      id: `${o.resultId.replace(/-result$/, "")}-${i + 1}`,
+      title: `Posto ${i + 1} · ${m.title}`,
+    }));
+    cards.push(o.result);
+    return {
+      id: o.id,
+      name: o.name,
+      format: o.format,
+      formatShort: o.formatShort,
+      button: o.button,
+      benchmark: Boolean(o.benchmark),
+      kept: Boolean(o.kept),
+      steps: o.steps,
+      scaling: o.scaling,
+      goal: o.goal,
+      cards,
+    };
+  }
+
+  const BLOCK2_WODS = {
+    "5-2": w13wod({
+      id: "w52", name: "EMOM 16 «Relva e SkiErg»", format: "EMOM 16 min (a cada minuto, na hora)", formatShort: "EMOM 16",
+      button: "EMOM 16", resultId: "w52-result",
+      steps: [
+        "Cada minuto começa um posto novo. Termina o trabalho do minuto e descansa o que sobrar até ao minuto seguinte.",
+        "Minutos 1, 5, 9, 13: SkiErg 10 kcal.",
+        "Minutos 2, 6, 10, 14: Step-up na caixa 12 (alternando as pernas).",
+        "Minutos 3, 7, 11, 15: Corda de batalha 30 s.",
+        "Minutos 4, 8, 12, 16: Farmers walk 30 m.",
+        "São 4 rondas de 4 minutos = 16 minutos.",
+      ],
+      scaling: "Se um minuto ficar sem descanso, baixa para 8 kcal no SkiErg, 10 step-ups ou 20 m de farmers. Carga leve: o objetivo é aguentar os 16 minutos.",
+      goal: "Completar os 16 minutos. Na próxima vez que fizeres um EMOM, compara quantos minutos completaste sem falhar.",
+      moves: [
+        w13mv("SkiErg, 10 kcal", "EMOM 16 · minutos 1, 5, 9, 13 · 10 kcal", "ski-erg",
+          "Puxadas longas, ritmo firme. Termina as 10 kcal dentro do minuto e descansa o resto. Se o SkiErg estiver ocupado, usa a air bike com o mesmo trabalho.",
+          "Air bike, 10 kcal", "EMOM 16 · minutos 1, 5, 9, 13 · 10 kcal", "air-bike",
+          "Ritmo firme mas sustentável, 10 kcal dentro do minuto."),
+        w13mv("Step-up na caixa, 12 reps (alternadas)", "EMOM 16 · minutos 2, 6, 10, 14 · 12 reps", "box-stepup",
+          "Caixa estável, passo controlado, joelho alinhado. 12 subidas no total. O que sobrar do minuto é descanso.",
+          "Agachamento com o peso do corpo, 15 reps", "EMOM 16 · minutos 2, 6, 10, 14 · 15 reps", "bw-squat",
+          "Desce até onde conseguires com as costas neutras, sobe a empurrar o chão."),
+        w13mv("Corda de batalha, 30 s", "EMOM 16 · minutos 3, 7, 11, 15 · 30 s", "battle-rope",
+          "Ondas contínuas durante 30 s, joelho macio, sem encolher os ombros. 30 s de descanso.",
+          "Mountain climbers, 30 s", "EMOM 16 · minutos 3, 7, 11, 15 · 30 s", "mountain-climber",
+          "Apoio estável, anca controlada, ritmo constante durante 30 s."),
+        w13mv("Farmers walk, 30 m", "EMOM 16 · minutos 4, 8, 12, 16 · 30 m", "farmers",
+          "Dois kettlebells ou halteres leves a moderados, ombros baixos, passo curto. 30 m e descansa o resto do minuto.",
+          "Bear crawl, 15–20 m", "EMOM 16 · minutos 4, 8, 12, 16 · 15–20 m", "bear-crawl",
+          "Joelhos perto do chão, costas direitas, movimentos curtos."),
+      ],
+      result: w13result("w52-result", "Minutos completados (de 16)", "Rondas completas (de 4)",
+        "Anota quantos minutos do EMOM completaste (máximo 16) e quantas rondas de 4 minutos fechaste. O bloco do tapete não entra aqui.",
+        "Completar = fizeste o trabalho de cada minuto dentro do minuto, com algum descanso.", "min completados", "rondas"),
+    }),
+    "6-1": w13wod({
+      id: "w61", name: "For Time «4 rondas»", format: "For Time · 4 rondas · time cap 18 min", formatShort: "For Time",
+      button: "For Time 4 rondas", resultId: "w61-result",
+      steps: [
+        "Relógio a contar para cima. Faz 4 rondas, nesta ordem, o mais depressa que conseguires mantendo boa técnica.",
+        "1) Remo 12 kcal · 2) Virar pneu 3 vezes · 3) Swing com kettlebell 15 · 4) Mountain climbers 20 (no total).",
+        "Time cap: 18 minutos. Se chegares aos 18 min, pára e anota as rondas feitas.",
+      ],
+      scaling: "Cargas leves. Se o pneu for pesado, faz 2 viragens por ronda ou troca pelo trenó. Se precisares de parar, caminha 20–30 s e continua.",
+      goal: "Fechar as 4 rondas dentro dos 18 min. Como é a primeira vez neste WOD, o teu tempo passa a ser a referência.",
+      moves: [
+        w13mv("Remo, 12 kcal", "For Time · 4 rondas · 12 kcal", "rowing",
+          "Passada longa, remada firme. 12 kcal e passa ao pneu.",
+          "SkiErg, 12 kcal", "For Time · 4 rondas · 12 kcal", "ski-erg",
+          "Puxadas longas, 12 kcal."),
+        w13mv("Virar pneu, 3 viragens", "For Time · 4 rondas · 3 viragens", null,
+          "Pneu que consigas virar com técnica: pés estáveis, anca a empurrar, costas neutras. Não há animação deste movimento — vai com calma.",
+          "Trenó na relva, uma ida e volta, leve", "For Time · 4 rondas · 1 ida e volta", "plate-push",
+          "Empurra o trenó até ao outro lado e traz de volta, com pouca carga."),
+        w13mv("Swing com kettlebell, 15 reps", "For Time · 4 rondas · 15 reps", "kb-swing",
+          "Quadril explosivo, costas neutras, kettlebell leve a moderado.",
+          "Slam ball, 12 reps", "For Time · 4 rondas · 12 reps", "ball-slam",
+          "Bola acima da cabeça e slam no chão, ritmo constante."),
+        w13mv("Mountain climbers, 20 reps (no total)", "For Time · 4 rondas · 20 contactos", "mountain-climber",
+          "Apoio estável, anca controlada. 20 contactos no total e volta ao remo.",
+          "Bear crawl, 15 m", "For Time · 4 rondas · 15 m", "bear-crawl",
+          "Joelhos perto do chão, costas direitas."),
+      ],
+      result: w13result("w61-result", "Tempo (min:s)", "Rondas feitas (de 4)",
+        "Anota o tempo total das 4 rondas (por exemplo 15:40). Se chegaste ao time cap de 18 min, escreve 18:00 e as rondas feitas. O bloco do tapete não entra aqui.",
+        "For Time: o resultado principal é o tempo. Menos tempo = melhor, desde que a técnica se mantenha.", "", "rondas"),
+    }),
+    "6-2": w13wod({
+      id: "w62", name: "Escada ascendente 2-4-6-8-10-12", format: "Escada ascendente · For Time · time cap 18 min", formatShort: "Escada ↑",
+      button: "Escada 2→12", resultId: "w62-result",
+      steps: [
+        "Relógio a contar para cima. Faz 6 degraus, subindo as repetições: 2, 4, 6, 8, 10 e 12.",
+        "Em cada degrau faz o número de repetições desse degrau em cada um dos 3 exercícios: Thruster com kettlebell · Burpee · Wall ball.",
+        "Exemplo: degrau 6 = 6 thrusters + 6 burpees + 6 wall balls. Depois passa ao degrau 8.",
+        "Total no fim: 42 reps de cada exercício. Time cap: 18 minutos.",
+      ],
+      scaling: "Kettlebell e bola leves. Burpee sem flexão, ou só a descer e levantar (sem salto). Se precisares, parte as séries grandes (12) em 6+6.",
+      goal: "Chegar ao fim do degrau 12 dentro dos 18 min. O teu tempo passa a ser a referência.",
+      moves: [
+        w13mv("Thruster com kettlebell (ou halteres)", "Escada 2-4-6-8-10-12 · reps do degrau", "kb-thruster",
+          "Agachamento e empurrar por cima da cabeça num só movimento. Carga leve, ritmo constante.",
+          "Agachamento com peso do corpo + desenvolvimento com halteres", "Escada 2-4-6-8-10-12 · reps do degrau", "db-push-press",
+          "Faz as duas partes seguidas, com halteres leves."),
+        w13mv("Burpee (sem flexão)", "Escada 2-4-6-8-10-12 · reps do degrau", null,
+          "Mãos no chão, pés atrás, pés à frente, levanta e toca as mãos acima da cabeça (sem salto se os joelhos queixarem). Sem animação — faz com controlo.",
+          "Agachamento com o peso do corpo + prancha alta", "Escada 2-4-6-8-10-12 · reps do degrau", "bw-squat",
+          "Agacha, põe as mãos no chão, vai à prancha e volta, levanta."),
+        w13mv("Wall ball", "Escada 2-4-6-8-10-12 · reps do degrau", "wall-ball",
+          "Agacha e lança à marca, apanha em descida. Bola leve a moderada.",
+          "Slam ball", "Escada 2-4-6-8-10-12 · reps do degrau", "ball-slam",
+          "Bola acima da cabeça e slam no chão."),
+      ],
+      result: w13result("w62-result", "Tempo (min:s)", "Último degrau completo (2–12)",
+        "Anota o tempo total até ao fim do degrau 12. Se chegaste ao time cap de 18 min, escreve 18:00 e o último degrau que completaste. O bloco do tapete não entra aqui.",
+        "Escada ascendente: o resultado principal é o tempo.", "", "degrau"),
+    }),
+    "7-1": w13wod({
+      id: "w71", name: "Tabata «4 blocos»", format: "Tabata · 4 blocos × 8 rondas (20 s trabalho / 10 s descanso) · ~16 min", formatShort: "Tabata",
+      button: "Tabata", resultId: "w71-result",
+      steps: [
+        "Cada bloco Tabata são 8 rondas de 20 s de trabalho e 10 s de descanso (4 min).",
+        "Bloco 1: Air bike · Bloco 2: Swing com kettlebell · Bloco 3: Step-up na caixa (alternando) · Bloco 4: Corda de batalha.",
+        "Descanso entre blocos: 1 minuto, a caminhar.",
+        "Em cada ronda conta as repetições (ou as kcal na air bike). O objetivo é manter o ritmo parecido do início ao fim.",
+      ],
+      scaling: "Não sprintas a fundo nos primeiros 20 s: começa forte mas controlado (RPE 7–8). Se precisares, faz 15 s de trabalho e 15 s de descanso.",
+      goal: "Terminar os 4 blocos. O marcador é a ronda mais fraca e o total: quanto mais perto a ronda mais fraca estiver da melhor, melhor o ritmo.",
+      moves: [
+        w13mv("Air bike, Tabata 8 × (20\"/10\")", "Tabata · bloco 1 · 8 rondas de 20 s", "air-bike",
+          "Conta as kcal de cada ronda de 20 s (ou pedala forte e conta depois no ecrã). Ritmo forte mas sustentável.",
+          "SkiErg, Tabata 8 × (20\"/10\")", "Tabata · bloco 1 · 8 rondas de 20 s", "ski-erg",
+          "Puxadas rápidas e longas durante 20 s."),
+        w13mv("Swing com kettlebell, Tabata 8 × (20\"/10\")", "Tabata · bloco 2 · 8 rondas de 20 s", "kb-swing",
+          "Kettlebell leve a moderado, quadril explosivo, costas neutras. Conta as reps de cada ronda.",
+          "Slam ball, Tabata 8 × (20\"/10\")", "Tabata · bloco 2 · 8 rondas de 20 s", "ball-slam",
+          "Bola acima da cabeça e slam no chão."),
+        w13mv("Step-up na caixa, Tabata 8 × (20\"/10\")", "Tabata · bloco 3 · 8 rondas de 20 s", "box-stepup",
+          "Caixa estável, passo controlado, alternando as pernas. Conta as subidas de cada ronda.",
+          "Agachamento com o peso do corpo, Tabata 8 × (20\"/10\")", "Tabata · bloco 3 · 8 rondas de 20 s", "bw-squat",
+          "Agachamentos contínuos durante 20 s."),
+        w13mv("Corda de batalha, Tabata 8 × (20\"/10\")", "Tabata · bloco 4 · 8 rondas de 20 s", "battle-rope",
+          "Ondas contínuas, joelho macio. Se contares, conta os segundos de ondas boas; senão, conta as rondas completas.",
+          "Mountain climbers, Tabata 8 × (20\"/10\")", "Tabata · bloco 4 · 8 rondas de 20 s", "mountain-climber",
+          "Ritmo constante durante 20 s."),
+      ],
+      result: w13result("w71-result", "Reps da ronda mais fraca", "Reps totais (4 blocos)",
+        "Anota as repetições da ronda mais fraca (a mais baixa das 32 rondas) e o total de repetições somando todos os blocos. Na air bike podes somar kcal em vez de reps e dizê-lo nas notas.",
+        "Tabata: o marcador é aguentar o ritmo — ronda mais fraca alta e total alto.", "reps (ronda mais fraca)", "reps totais"),
+    }),
+    "7-2": w13wod({
+      id: "w72", name: "Chipper «Zona de cross»", format: "Chipper · uma passagem por cada exercício · time cap 20 min", formatShort: "Chipper",
+      button: "Chipper", resultId: "w72-result",
+      steps: [
+        "Relógio a contar para cima. Faz cada exercício uma só vez, pela ordem, até ao fim. Não há rondas.",
+        "1) Remo 20 kcal · 2) Trenó na relva 4 idas e voltas (leve) · 3) Wall ball 40 · 4) Farmers walk 80 m · 5) Box step-up 30 (alternadas) · 6) Slam ball 20.",
+        "Time cap: 20 minutos. Se chegares aos 20 min, pára e anota até onde chegaste.",
+      ],
+      scaling: "Podes partir as séries grandes: wall ball 4 × 10, step-up 3 × 10. Cargas leves. Caminhar entre postos é permitido.",
+      goal: "Acabar o chipper dentro dos 20 min. O teu tempo passa a ser a referência.",
+      moves: [
+        w13mv("Remo, 20 kcal", "Chipper · 1 · 20 kcal", "rowing",
+          "Passada longa, ritmo sustentável desde o início — guarda energia para o resto.",
+          "SkiErg, 20 kcal", "Chipper · 1 · 20 kcal", "ski-erg",
+          "Puxadas longas, ritmo sustentável."),
+        w13mv("Trenó na relva, 4 idas e voltas, leve", "Chipper · 2 · 4 idas e voltas", "plate-push",
+          "Carga leve, passo curto, tronco firme. A animação é um empurrar de discos — o movimento é o mesmo.",
+          "Corda de batalha, 4 × 30 s", "Chipper · 2 · 4 × 30 s", "battle-rope",
+          "30 s de ondas, descansa 15–20 s, repete até 4."),
+        w13mv("Wall ball, 40 reps", "Chipper · 3 · 40 reps", "wall-ball",
+          "Parte em séries de 10 se precisares. Bola leve a moderada.",
+          "Slam ball, 30 reps", "Chipper · 3 · 30 reps", "ball-slam",
+          "Bola acima da cabeça e slam no chão."),
+        w13mv("Farmers walk, 80 m", "Chipper · 4 · 80 m", "farmers",
+          "Dois kettlebells ou halteres leves a moderados. Podes fazer 4 × 20 m com pausas curtas.",
+          "Bear crawl, 40 m", "Chipper · 4 · 40 m", "bear-crawl",
+          "Joelhos perto do chão, costas direitas."),
+        w13mv("Box step-up, 30 reps (alternadas)", "Chipper · 5 · 30 reps", "box-stepup",
+          "Caixa estável, passo controlado. Pode ser em séries de 10.",
+          "Afundo com halteres, 30 reps (alternadas)", "Chipper · 5 · 30 reps", "db-lunge",
+          "Halteres leves, joelho alinhado."),
+        w13mv("Slam ball, 20 reps", "Chipper · 6 · 20 reps", "ball-slam",
+          "Último exercício: dá tudo o que ainda tens, com boa técnica.",
+          "Swing com kettlebell, 20 reps", "Chipper · 6 · 20 reps", "kb-swing",
+          "Quadril explosivo, costas neutras."),
+      ],
+      result: w13result("w72-result", "Tempo (min:s)", "Último exercício terminado (1–6)",
+        "Anota o tempo total até ao fim do chipper. Se chegaste ao time cap de 20 min, escreve 20:00 e o número do último exercício que terminaste. O bloco do tapete não entra aqui.",
+        "Chipper: o resultado principal é o tempo.", "", "exercício"),
+    }),
+    "8-1": w13wod({
+      id: "w81", name: "Benchmark «WOD 1» · 5 rondas For Time", format: "5 rondas For Time · time cap 20 min", formatShort: "Benchmark 5 rondas",
+      button: "Benchmark WOD 1", resultId: "x1-result", benchmark: true,
+      steps: [
+        "É o mesmo circuito que fizeste a 4 dez (WOD 1), agora com rondas fixas: 5 rondas For Time.",
+        "Relógio a contar para cima. Em cada ronda: 1) Air bike 8–10 kcal · 2) Trenó na relva, uma ida e volta, leve · 3) Remo 8–10 kcal · 4) Swing com kettlebell 12–15 · 5) Wall ball 10–12.",
+        "Faz exatamente 5 rondas e pára o relógio. Time cap: 20 minutos.",
+      ],
+      scaling: "Semana de Natal, mais leve: ritmo RPE 6–7, sem sprintar. Se as pernas estiverem pesadas das festas, mantém o ritmo confortável — o tempo é só para comparar.",
+      goal: "Comparar com 16:30. Menos de 16:30 nas 5 rondas é progresso; se ficar igual ou um pouco acima, está bem para uma semana leve.",
+      moves: [],
+      result: null,
+    }),
+    "8-2": w13wod({
+      id: "w82", name: "Intervalos leves 40\"/20\"", format: "Intervalos · 4 rondas × 4 estações (40 s trabalho / 20 s descanso) · ~16 min", formatShort: "Intervalos 40/20",
+      button: "Intervalos 40/20", resultId: "w82-result",
+      steps: [
+        "Cada estação: 40 s de trabalho e 20 s de descanso/transição. 4 estações = 4 minutos por ronda.",
+        "1) Air bike · 2) Agachamento com o peso do corpo · 3) Bear crawl · 4) Step-up na caixa (alternando).",
+        "Repete até 4 rondas = 16 minutos. Semana de Natal: ritmo leve, RPE 6.",
+      ],
+      scaling: "Se estiver pesado, faz 30 s de trabalho e 30 s de descanso, ou só 3 rondas. Não é para ir ao limite.",
+      goal: "Completar as 4 rondas com folga. Anota as rondas completas.",
+      moves: [
+        w13mv("Air bike, 40 s", "Intervalos 40/20 · estação 1", "air-bike",
+          "Ritmo moderado, RPE 6. 20 s para mudar de estação.",
+          "Remo, 40 s", "Intervalos 40/20 · estação 1", "rowing",
+          "Passada longa, ritmo moderado."),
+        w13mv("Agachamento com o peso do corpo, 40 s", "Intervalos 40/20 · estação 2", "bw-squat",
+          "Desce até onde conseguires com costas neutras, ritmo controlado.",
+          "Afundo com o peso do corpo, 40 s", "Intervalos 40/20 · estação 2", "db-lunge",
+          "Sem halteres, alternando as pernas."),
+        w13mv("Bear crawl, 40 s", "Intervalos 40/20 · estação 3", "bear-crawl",
+          "Joelhos perto do chão, costas direitas, movimentos curtos. Vai e volta.",
+          "Mountain climbers, 40 s", "Intervalos 40/20 · estação 3", "mountain-climber",
+          "Apoio estável, ritmo moderado."),
+        w13mv("Step-up na caixa, 40 s (alternadas)", "Intervalos 40/20 · estação 4", "box-stepup",
+          "Caixa estável, passo controlado, alternando as pernas.",
+          "Wall ball, 40 s", "Intervalos 40/20 · estação 4", "wall-ball",
+          "Bola leve, ritmo moderado."),
+      ],
+      result: w13result("w82-result", "Rondas completas (de 4)", "Como te sentiste (RPE 1–10)",
+        "Anota as rondas completas (máximo 4) e o esforço sentido (RPE 1–10). O bloco do tapete não entra aqui.",
+        "Intervalos leves: o marcador é completar as rondas com folga.", "rondas", "RPE"),
+    }),
+  };
+
   const BLOCK2 = {
     "5": {
-      wods: { "1": "1", "2": "2" },
-      swaps: [],
+      wods: { "1": "5-1", "2": "5-2" },
       light: false,
-      focus: "Semana 5 · arranque do bloco 2: tapete 1/1 a 12 / 6,5 km/h e dois WOD de cross.",
-      varNote: "Esta semana os postos são os de base, sem trocas.",
+      focus: "Semana 5 · tapete 1/1 a 12 / 6,5 km/h. Sessão 1: o WOD 1 de sempre (já terminado a 9 dez). Sessão 2: EMOM 16.",
     },
     "6": {
-      wods: { "1": "3", "2": "1" },
-      swaps: ["x1-bike", "x2-bike", "x3-ski", "x1-swing", "x2-swing", "x3-farmers"],
+      wods: { "1": "6-1", "2": "6-2" },
       light: false,
-      focus: "Semana 6 · tapete 1/1 a 12,5 / 6,5 km/h, com a bike/SkiErg e o swing/farmers trocados em relação à semana 5.",
-      varNote: "Variação leve desta semana: bike ↔ SkiErg, swing ↔ slam ball e farmers ↔ swing.",
+      focus: "Semana 6 · tapete 1/1 a 12,5 / 6,5 km/h. Dois WOD novos: For Time 4 rondas e escada ascendente.",
     },
     "7": {
-      wods: { "1": "2", "2": "3" },
-      swaps: ["x1-sled", "x1-wall", "x2-tire", "x2-box", "x3-rope", "x3-box"],
+      wods: { "1": "7-1", "2": "7-2" },
       light: false,
-      focus: "Semana 7 · tapete 30\"/30\" a 13 / 7 km/h, com trenó, pneu, corda de batalha e caixa trocados.",
-      varNote: "Variação leve desta semana: trenó ↔ corda de batalha, pneu ↔ trenó, wall ball ↔ step-up.",
+      focus: "Semana 7 · tapete 30\"/30\" a 13 / 7 km/h. Dois WOD novos: Tabata e chipper.",
     },
     "8": {
-      wods: { "1": "1", "2": "2" },
-      swaps: [],
+      wods: { "1": "8-1", "2": "8-2" },
       light: true,
-      focus: "Semana 8 · Natal e fim de ano, mais leve: pirâmide no tapete a 12 km/h e dois WOD sem pressa.",
-      varNote: "Semana leve: sem trocas de postos, ritmo RPE 6.",
+      focus: "Semana 8 · Natal e fim de ano, mais leve: pirâmide no tapete a 12 km/h. Sessão 1: benchmark do WOD 1 (5 rondas For Time). Sessão 2: intervalos leves 40\"/20\".",
     },
   };
+
+  function block2Key() {
+    return `${state.week}-${crossSlot()}`;
+  }
+
+  function isLegacyS5S1() {
+    return state.week === "5" && crossSlot() === "1";
+  }
+
+  function rewriteForTime(side) {
+    if (!side) return;
+    for (const k of ["dose", "cue"]) {
+      if (typeof side[k] === "string") side[k] = side[k].replace(/AMRAP ~20 min/g, "5 rondas For Time");
+    }
+  }
+
+  function benchmarkCards() {
+    const cards = JSON.parse(JSON.stringify(CROSS_WODS["1"].cards || []));
+    cards.forEach((card) => {
+      rewriteForTime(card.main);
+      rewriteForTime(card.alt);
+      if (card.id === "x1-result") {
+        card.title = "Resultado do benchmark";
+        card.kgLabel = "Tempo das 5 rondas (min:s)";
+        card.repsLabel = "Rondas feitas (de 5)";
+        card.resultA = "";
+        card.resultB = "rondas";
+        card.logTitle = "Tempo das 5 rondas";
+        card.logHint = "Anota o tempo em que fechaste as 5 rondas (referência: 16:30 a 4 dez). Se não fechaste as 5, escreve o tempo no cap de 20:00 e as rondas feitas. O bloco do tapete não entra neste tempo.";
+        card.main.name = "Tempo das 5 rondas For Time";
+        card.main.cue = "Pára o relógio quando fechares a 5.ª ronda. Compara com 16:30 (4 dez).";
+      }
+    });
+    return cards;
+  }
 
   function isBlock2(week) { return BLOCK2_WEEKS.includes(week == null ? state.week : week); }
   function crossSlot() { return state.crossSlot === "2" ? "2" : "1"; }
@@ -3132,25 +3432,27 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     };
   }
 
-  function crossWodCardsFor(week, wodId) {
-    const wod = CROSS_WODS[wodId];
-    const cfg = BLOCK2[week];
-    const swaps = new Set((cfg && cfg.swaps) || []);
-    return (wod.cards || []).map((card) => {
-      if (!swaps.has(card.id) || !card.main || !card.alt) return card;
-      const c = JSON.parse(JSON.stringify(card));
-      const m = c.main; c.main = c.alt; c.alt = m;
-      const prefix = String(c.title).split(" · ")[0];
-      c.title = `${prefix} · ${String(c.main.name).split(",")[0]}`;
-      c.kgLabel = "Carga ou nota (opcional)";
-      c.repsLabel = "Reps, segundos ou kcal";
-      c.swapped = true;
-      return c;
-    });
+  function block2Wod() {
+    if (!isBlock2(state.week)) return null;
+    if (isLegacyS5S1()) {
+      return {
+        id: "1", name: "WOD 1 — Circuito da zona de cross", format: "AMRAP ~20 min", formatShort: "AMRAP",
+        button: "WOD 1 (AMRAP)", legacy: true,
+        steps: [], scaling: "", goal: "",
+        cards: (CROSS_WODS["1"].cards || []),
+      };
+    }
+    const w = BLOCK2_WODS[block2Key()];
+    if (!w) return null;
+    if (w.benchmark) return Object.assign({}, w, { cards: benchmarkCards() });
+    return w;
   }
 
   function crossWodId() {
-    if (isBlock2(state.week)) return BLOCK2[state.week].wods[crossSlot()];
+    if (isBlock2(state.week)) {
+      const w = block2Wod();
+      return w ? w.id : "1";
+    }
     return ["1", "2", "3"].includes(state.crossWod) ? state.crossWod : "1";
   }
 
@@ -3159,13 +3461,17 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     Object.values(CROSS_WODS).forEach((wod) => {
       (wod.cards || []).forEach((c) => out.push(c));
     });
+    Object.values(BLOCK2_WODS).forEach((wod) => {
+      (wod.cards || []).forEach((c) => out.push(c));
+    });
+    benchmarkCards().forEach((c) => out.push(c));
     return out;
   }
 
   function crossSessionCards() {
     if (isBlock2(state.week)) {
-      const wodId = crossWodId();
-      return [crossRunFor(state.week, crossSlot())].concat(crossWodCardsFor(state.week, wodId));
+      const w = block2Wod();
+      return [crossRunFor(state.week, crossSlot())].concat((w && w.cards) || []);
     }
     const wod = CROSS_WODS[crossWodId()];
     return [CROSS_RUN].concat((wod && wod.cards) || []);
@@ -3201,6 +3507,16 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       ? `${rounds + 1} voltas, ou as mesmas ${rounds} voltas em menos de ${prev.time || "o tempo anterior"}`
       : "mais 1 volta, ou o mesmo número de voltas em menos tempo";
     return `<p><strong>Referência (${esc(when)}):</strong> ${esc(last)}. <strong>Objetivo:</strong> ${esc(goal)}.</p>`;
+  }
+
+  function block2GoalHtml() {
+    const w = block2Wod();
+    if (!w) return "";
+    if (w.legacy) return crossGoalHtml(state.week, "1");
+    if (w.benchmark) {
+      return `<p><strong>Referência (4 dez):</strong> 5 voltas em 16:30. <strong>Objetivo:</strong> ${esc(w.goal.replace("Comparar com 16:30. ", ""))}</p>`;
+    }
+    return `<p><strong>Objetivo:</strong> ${esc(w.goal)}</p>`;
   }
 
   function crossFinishedCount(week) {
@@ -3300,7 +3616,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       return `<aside class="callout info" id="week-objective">
       <p class="lead">Bloco 2 · Semana ${esc(state.week)} (${esc(WEEK_DATES[state.week])}): Cross é o caminho principal</p>
       <p class="week-progress" id="week-progress"><strong>Esta semana:</strong> ${esc(weekProgressText(state.week))}</p>
-      <p>${esc(cfg.focus)} Duas sessões Cross (tapete + WOD, cerca de 40 min) e uma aula de boxe, quando a aula calhar, registada no separador Boxe.${esc(xmas)} Os WOD são só da zona de cross, sem máquinas, e o objetivo é mais 1 volta ou menos tempo do que da última vez — sem subir cargas. Os Treinos A, B e C ficam guardados nas semanas 1–4 (bloco 1). Sauna e banho de gelo no fim são opcionais e ficam de fora dos 40 minutos.</p>
+      <p>${esc(cfg.focus)} Duas sessões Cross (tapete + WOD, cerca de 40 min) e uma aula de boxe, quando a aula calhar, registada no separador Boxe.${esc(xmas)} Os WOD são só da zona de cross, sem máquinas, cada sessão com exercícios e formato diferentes (EMOM, For Time, escada, Tabata, chipper, intervalos) — sem subir cargas. Os Treinos A, B e C ficam guardados nas semanas 1–4 (bloco 1). Sauna e banho de gelo no fim são opcionais e ficam de fora dos 40 minutos.</p>
     </aside>`;
     }
     const sug = suggestedStrengthTabs(state.week);
@@ -3886,31 +4202,36 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     if (tab === "cross" && isBlock2(state.week)) {
       const cfg = BLOCK2[state.week];
       const slot = crossSlot();
-      const id = cfg.wods[slot];
-      const wod = CROSS_WODS[id];
+      const w = block2Wod();
       const buttons = ["1", "2"].map((s) => {
         const done = getFinishedSession(state.week, "cross" + s) ? " ✓" : "";
-        return `<button type="button" data-cross-slot="${s}" aria-pressed="${s === slot ? "true" : "false"}">Sessão ${s} · WOD ${esc(cfg.wods[s])}${done}</button>`;
+        const key = `${state.week}-${s}`;
+        const label = (state.week === "5" && s === "1") ? "WOD 1 (AMRAP)" : (BLOCK2_WODS[key] ? BLOCK2_WODS[key].button : "");
+        return `<button type="button" data-cross-slot="${s}" aria-pressed="${s === slot ? "true" : "false"}">Sessão ${s} · ${esc(label)}${done}</button>`;
       }).join("");
       const run = crossRunFor(state.week, slot);
-      const swapped = crossWodCardsFor(state.week, id).filter((c) => c.swapped);
-      const swapTxt = swapped.length
-        ? `<p><strong>Postos trocados esta semana:</strong> ${swapped.map((c) => esc(String(c.title))).join("; ")}. A ordem é sempre a dos números dos postos; se um texto mencionar outro posto, segue a numeração.</p>`
+      const steps = (w.steps || []).length
+        ? `<ol class="protocol">${w.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : "";
+      const scaling = w.scaling ? `<p><strong>Adaptações:</strong> ${esc(w.scaling)}</p>` : "";
+      const kept = w.legacy
+        ? `<p>${esc(CROSS_WODS["1"].blurb)}</p>${getFinishedSession(state.week, "cross1") ? "<p><em>Esta sessão já foi terminada por ti a 9 dez e fica como estava.</em></p>" : ""}`
         : "";
       return `
         <div class="seg" role="tablist" aria-label="Sessão Cross da semana">${buttons}</div>
         <aside class="callout info">
-          <p class="lead">Semana ${esc(state.week)} · sessão ${slot}: ${esc(wod.lead)}</p>
-          <p>${esc(wod.blurb)}</p>
-          ${crossGoalHtml(state.week, id)}
+          <p class="lead">Semana ${esc(state.week)} · sessão ${slot}: ${esc(w.name)}</p>
+          <p><strong>Formato:</strong> ${esc(w.format)}</p>
+          ${kept}
+          ${steps}
+          ${block2GoalHtml()}
+          ${scaling}
           <p><strong>Tapete:</strong> ${esc(run.main.name)} — ${esc(run.main.dose)}. Alternativa: o mesmo relógio no SkiErg ou na air bike.</p>
-          <p>${esc(cfg.varNote)} Só zona de cross: sem prensa, remada ou outras máquinas. Cargas leves, sem metas de aumento de carga. Anota as voltas e o tempo no último cartão e toca em «Terminar treino».</p>
-          ${swapTxt}
+          <p>Depois do tapete, 2–3 min a preparar os postos (experimenta 1–2 reps leves de cada) e, no fim do WOD, 2–3 min de caminhada fácil ou alongamentos. Só zona de cross: sem prensa, remada ou outras máquinas. Cargas leves, sem metas de aumento de carga. Anota o resultado no último cartão e toca em «Terminar treino».</p>
         </aside>
         <dl class="props">
           <div><dt>Onde</dt><dd>Zona de cross da TTF (relva, cardio e funcional)</dd></div>
-          <div><dt>Duração</dt><dd>cerca de 40 min (12–15 min no tapete + WOD de ~20 min)</dd></div>
-          <div><dt>Meta</dt><dd>+1 volta ou menos tempo do que da última vez</dd></div>
+          <div><dt>Duração</dt><dd>cerca de 40 min (12–15 min no tapete + WOD de ~15–20 min + preparação e volta à calma)</dd></div>
+          <div><dt>Formato</dt><dd>${esc(w.format)}</dd></div>
         </dl>`;
     }
     if (tab === "cross") {
@@ -4163,10 +4484,11 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       const roundsLabel = card.kgLabel || "Voltas";
       const timeLabel = card.repsLabel || "Tempo (min:s)";
       const hint = card.logHint || "Anota as voltas e o tempo do circuito. O bloco do tapete não entra neste tempo.";
+      const customWords = card.resultA !== undefined || card.resultB !== undefined;
       const prevLine = (() => {
         if (!prev) return Number(state.week) > 1 ? `<div class="ref">Sem registo na semana anterior.</div>` : "";
         const s0 = (prev.sets && prev.sets[0]) || {};
-        const line = formatLoadSets([s0], "wod-result");
+        const line = customWords ? formatResultLine([s0], card.resultA || "", card.resultB || "") : formatLoadSets([s0], "wod-result");
         if (!line) return `<div class="ref">Semana ${esc(prev.week)}: sem dados neste registo.</div>`;
         const label = prev.week === String(Number(state.week) - 1) ? "Semana anterior" : `Semana ${esc(prev.week)}`;
         return `<div class="ref">${label}: <strong>${esc(line)}</strong></div>`;
@@ -4391,6 +4713,15 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     });
   }
 
+  function formatResultLine(sets, aWord, bWord) {
+    const s = (sets && sets[0]) || {};
+    const a = (s.kg || "").trim();
+    const b = (s.reps || "").trim();
+    const fa = a ? (aWord ? `${a} ${aWord}` : a) : "";
+    const fb = b ? (bWord ? `${b} ${bWord}` : b) : "";
+    return [fa, fb].filter(Boolean).join(" · ");
+  }
+
   function formatLoadSets(sets, kind) {
     const rows = (sets || []).filter((s) => s && ((s.kg || "").trim() || (s.reps || "").trim()));
     if (kind === true || kind === "run") {
@@ -4442,7 +4773,9 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
         const side = sideOf(c);
         const count = setCount(week, c.id);
         const sets = getLoadSets(week, c.id, side, count).filter((s) => (s.kg || "").trim() || (s.reps || "").trim());
-        return { id: c.id, name: selectedOf(c).name, side, sets, logKind: c.logKind || "" };
+        const row = { id: c.id, name: selectedOf(c).name, side, sets, logKind: c.logKind || "" };
+        if (c.resultA !== undefined || c.resultB !== undefined) { row.resultA = c.resultA || ""; row.resultB = c.resultB || ""; }
+        return row;
       })
       .filter((row) => row.sets.length);
     const out = { items_done: n, items_total: total, run, loads };
@@ -4489,7 +4822,8 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     const loads = Array.isArray(summary.loads) ? summary.loads : [];
     const loadItems = loads.map((row) => {
       const kind = row.logKind === "wod-result" ? "wod-result" : false;
-      const line = formatLoadSets(row.sets || [], kind);
+      const custom = row.resultA !== undefined || row.resultB !== undefined;
+      const line = custom ? formatResultLine(row.sets || [], row.resultA || "", row.resultB || "") : formatLoadSets(row.sets || [], kind);
       return line ? `<li>${esc(row.name)}: ${esc(line)}</li>` : "";
     }).join("");
     const missing = (itemsTotal != null && itemsDone != null && itemsDone < itemsTotal)
@@ -5156,7 +5490,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   if (installHint && isStandalone) installHint.hidden = true;
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js?v=12", { scope: "./" }).catch((err) => console.warn("SW", err));
+    navigator.serviceWorker.register("./sw.js?v=13", { scope: "./" }).catch((err) => console.warn("SW", err));
   }
 
   window.__treino = { supabase, onSignedIn, generatePlan, isMarioEmail, marioProfilePayload, translateAuthError, signUpViaFunction, getState: () => state, BOXE_CARDS };
