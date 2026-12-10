@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ttf-build v13 2026-12-09 cross-formats -->
+<!-- ttf-build v14 2026-12-10 compact -->
 <html lang="pt-PT">
 <head>
   <base href="/treino/">
@@ -641,7 +641,45 @@ button.btn.linkish {
     @media (max-width: 420px) {
       .boxe-log { grid-template-columns: 1fr; }
     }
-    </style>
+    
+    /* v14: layout compacto, mobile-first */
+    .toolbar.sticky .seg, .slot-seg { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+    .toolbar.sticky .seg::-webkit-scrollbar, .slot-seg::-webkit-scrollbar { display: none; }
+    .slot-seg button { flex: 0 0 auto; }
+    header.hero { padding: 0.5rem 0 0.2rem; }
+    .userbar { font-size: 0.85rem; margin-bottom: 0.3rem; }
+    #weigh-root { margin: 0.4rem 0 0.5rem; }
+    .weigh-strip { border: 1px solid var(--line); border-radius: 12px; padding: 0.35rem 0.7rem; background: var(--paper); margin: 0; }
+    .weigh-strip.due { background: var(--warn-bg); color: var(--warn-ink); border-color: #e2c27a; padding: 0.45rem 0.7rem 0.6rem; }
+    .weigh-strip > summary { cursor: pointer; font-weight: 650; font-size: 0.9rem; padding: 0.15rem 0; }
+    .weigh-line { margin: 0 0 0.4rem; font-size: 0.9rem; }
+    .weigh-row { display: grid; grid-template-columns: 1.25fr 0.8fr 0.9fr auto; gap: 0.35rem; align-items: center; margin-top: 0.35rem; }
+    .weigh-row input { min-height: 40px; width: 100%; min-width: 0; padding: 0.3rem 0.45rem; font-size: 0.95rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .weigh-row .btn { min-height: 40px; padding: 0.3rem 0.7rem; }
+    .weigh-more { margin: 0.35rem 0 0.1rem; font-size: 0.85rem; }
+    section#sessoes.block { padding: 0.5rem 0.6rem 0.8rem; }
+    .toolbar.sticky { margin: 0 0 0.4rem; padding-top: 0.3rem; padding-bottom: 0.3rem; gap: 0.35rem; }
+    .toolbar.sticky .seg button { padding: 0.4rem 0.7rem; font-size: 0.9rem; }
+    .week-strip { margin: 0.2rem 0 0.45rem; font-size: 0.9rem; color: var(--muted); }
+    .slot-seg { margin: 0.2rem 0 0.4rem; }
+    .wod-head { margin: 0.1rem 0 0.5rem; }
+    .wod-name { margin: 0; font-weight: 750; font-size: 1.05rem; }
+    .wod-format { margin: 0.1rem 0 0; font-size: 0.9rem; color: var(--muted); }
+    #session-bar { margin: 0 0 0.5rem; }
+    #session-counter { font-size: 0.85rem; }
+    .mini-details { border: 1px dashed var(--line); border-radius: 10px; padding: 0.25rem 0.6rem; margin: 0.35rem 0; }
+    .mini-details > summary { cursor: pointer; font-size: 0.88rem; font-weight: 650; color: var(--muted); }
+    .mini-details .mini-body { padding-top: 0.4rem; }
+    .mini-details .callout { margin: 0 0 0.6rem; }
+    details.more-info { border: 1px solid var(--line); border-radius: 14px; padding: 0.5rem 0.8rem; margin: 0.8rem 0 1rem; background: var(--paper); }
+    details.more-info > summary { cursor: pointer; font-weight: 700; }
+    details.more-info[open] > summary { margin-bottom: 0.8rem; }
+    @media (max-width: 420px) {
+      .weigh-row { grid-template-columns: 1.2fr 0.75fr 0.85fr auto; gap: 0.25rem; }
+      .weigh-row input { font-size: 0.85rem; padding: 0.25rem 0.3rem; }
+      .wrap { width: calc(100% - 1rem); }
+    }
+</style>
 </head>
 <body>
   <div id="auth-screen" class="auth-screen" hidden>
@@ -776,6 +814,38 @@ button.btn.linkish {
       <button type="submit" class="btn" id="pw-save">Guardar palavra-passe</button>
       <p class="auth-msg" id="pw-msg"></p>
     </form>
+  </header>
+  <main class="wrap">
+    <div id="weigh-root"></div>
+
+<section class="block" id="sessoes" aria-label="Sessões">
+      <div class="toolbar sticky">
+        <div class="seg" role="tablist" aria-label="Semana">
+          <button type="button" data-week="1" aria-pressed="true">Semana 1 · 10–15 nov</button>
+          <button type="button" data-week="2" aria-pressed="false">Semana 2 · 16–22 nov</button>
+          <button type="button" data-week="3" aria-pressed="false">Semana 3 · 23–29 nov</button>
+          <button type="button" data-week="4" aria-pressed="false">Semana 4 · 30 nov–7 dez</button>
+          <button type="button" data-week="5" aria-pressed="false">Semana 5 · 8–14 dez</button>
+          <button type="button" data-week="6" aria-pressed="false">Semana 6 · 15–21 dez</button>
+          <button type="button" data-week="7" aria-pressed="false">Semana 7 · 22–28 dez</button>
+          <button type="button" data-week="8" aria-pressed="false">Semana 8 · 29 dez–4 jan</button>
+        </div>
+        <div class="seg" role="tablist" aria-label="Sessão">
+          <button type="button" data-tab="warmup" aria-pressed="false">Aquecimento</button>
+          <button type="button" data-tab="a" aria-pressed="true">Treino A</button>
+          <button type="button" data-tab="b" aria-pressed="false">Treino B</button>
+          <button type="button" data-tab="c" aria-pressed="false">Treino C</button>
+          <button type="button" data-tab="cross" aria-pressed="false">Cross</button>
+          <button type="button" data-tab="boxe" aria-pressed="false">Boxe</button>
+          <button type="button" data-tab="d" aria-pressed="false">Dia D (opcional)</button>
+          <button type="button" data-tab="stretch" aria-pressed="false">Alongamentos</button>
+        </div>
+      </div>
+      <div id="session-root"></div>
+    </section>
+
+<details class="more-info" id="mais-info">
+      <summary>ℹ️ Mais informações, progresso e cópia do registo</summary>
     <p class="gym">Ginásio TTF Maia</p>
     <p class="kicker">Personal trainer · blocos 1 e 2</p>
     <h1>Plano de treino — 8 semanas</h1>
@@ -786,10 +856,7 @@ button.btn.linkish {
       <li><span class="val">8 sem.</span><span class="lab">Dois blocos de 4 semanas</span><span class="det">10 nov. a 4 jan.</span></li>
       <li><span class="val">40 min</span><span class="lab">Duração da musculação</span><span class="det">Tapete + circuito de força</span></li>
     </ul>
-  </header>
-  <main class="wrap">
-    <div id="weigh-root"></div>
-    <aside class="callout warn">
+<aside class="callout warn">
       <p class="lead">Começa com prudência</p>
       <p>Tens uma base sólida (10 anos de CrossFit, futebol e natação), mas a pausa dos últimos anos pede um regresso gradual. As sessões de musculação estão cortadas a cerca de 40 minutos: 12–15 min de intervalos no tapete (o aquecimento já vai incluído) e um circuito de força com descanso curto. O boxe, 1 a 2 vezes por semana, completa o condicionamento. O bloco corre a cerca de 70% do esforço, com RPE 7: no final de cada série ainda conseguias fazer mais 2 ou 3 repetições com boa técnica. Se sentires dor articular (joelho, ombro, costas), para e troca para a alternativa do cartão, quando existir.</p>
     </aside>
@@ -895,43 +962,18 @@ button.btn.linkish {
       </div>
     </section>
 
-    <section class="block" id="sessoes" aria-labelledby="sessoes-titulo">
-      <h2 id="sessoes-titulo">Sessões, animações e checklist</h2>
-      <p class="caption">As animações abrem no próprio cartão. Cada sessão começa pelos intervalos no tapete (12–15 min, com os primeiros minutos fáceis a aquecer) e segue um circuito de 4 postos × 3 rondas. O ombro/core no fim é opcional. Objetivo da semana: no bloco 1, 2 musculação + 1–2 boxe; no bloco 2 (semanas 5–8), 2 sessões Cross + 1 boxe, sem dias fixos. Os alongamentos são opcionais, se ainda tiveres tempo.</p>
       <div class="toolbar-actions">
         <button type="button" class="btn" id="export-registo">Exportar registo</button>
         <button type="button" class="btn ghost" id="import-registo">Importar registo</button>
       </div>
-      <div class="toolbar sticky">
-        <div class="seg" role="tablist" aria-label="Semana">
-          <button type="button" data-week="1" aria-pressed="true">Semana 1 · 10–15 nov</button>
-          <button type="button" data-week="2" aria-pressed="false">Semana 2 · 16–22 nov</button>
-          <button type="button" data-week="3" aria-pressed="false">Semana 3 · 23–29 nov</button>
-          <button type="button" data-week="4" aria-pressed="false">Semana 4 · 30 nov–7 dez</button>
-          <button type="button" data-week="5" aria-pressed="false">Semana 5 · 8–14 dez</button>
-          <button type="button" data-week="6" aria-pressed="false">Semana 6 · 15–21 dez</button>
-          <button type="button" data-week="7" aria-pressed="false">Semana 7 · 22–28 dez</button>
-          <button type="button" data-week="8" aria-pressed="false">Semana 8 · 29 dez–4 jan</button>
-        </div>
-        <div class="seg" role="tablist" aria-label="Sessão">
-          <button type="button" data-tab="warmup" aria-pressed="false">Aquecimento</button>
-          <button type="button" data-tab="a" aria-pressed="true">Treino A</button>
-          <button type="button" data-tab="b" aria-pressed="false">Treino B</button>
-          <button type="button" data-tab="c" aria-pressed="false">Treino C</button>
-          <button type="button" data-tab="cross" aria-pressed="false">Cross</button>
-          <button type="button" data-tab="boxe" aria-pressed="false">Boxe</button>
-          <button type="button" data-tab="d" aria-pressed="false">Dia D (opcional)</button>
-          <button type="button" data-tab="stretch" aria-pressed="false">Alongamentos</button>
-        </div>
-      </div>
-      <div id="session-root"></div>
-    </section>
-
-    <section class="block credit" aria-labelledby="animacoes">
+        <section class="block credit" aria-labelledby="animacoes">
       <h2 id="animacoes">Sobre as animações</h2>
       <p>As demonstrações estão nesta página. São animações do Fitness Programer, reduzidas para caberem no plano. A prancha é uma posição estática, porque o exercício é isométrico.</p>
       <p><a href="https://fitnessprogramer.com/" rel="noopener">Fitness Programer — biblioteca de exercícios</a></p>
     </section>
+
+    </details>
+
   </main>
   <footer class="site wrap">
     <p>Plano pessoal para o ginásio TTF Maia · blocos de 10 de novembro de 2026 a 4 de janeiro de 2027. O registo fica na tua conta e acompanha-te em qualquer dispositivo.</p>
@@ -3608,35 +3650,10 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   }
 
   function weekObjectiveHtml() {
-    if (isBlock2(state.week)) {
-      const cfg = BLOCK2[state.week];
-      const xmas = state.week === "8"
-        ? " É a semana de Natal e fim de ano: o mínimo são as 2 sessões Cross (mesmo curtas); a aula de boxe fica para se der jeito."
-        : "";
-      return `<aside class="callout info" id="week-objective">
-      <p class="lead">Bloco 2 · Semana ${esc(state.week)} (${esc(WEEK_DATES[state.week])}): Cross é o caminho principal</p>
-      <p class="week-progress" id="week-progress"><strong>Esta semana:</strong> ${esc(weekProgressText(state.week))}</p>
-      <p>${esc(cfg.focus)} Duas sessões Cross (tapete + WOD, cerca de 40 min) e uma aula de boxe, quando a aula calhar, registada no separador Boxe.${esc(xmas)} Os WOD são só da zona de cross, sem máquinas, cada sessão com exercícios e formato diferentes (EMOM, For Time, escada, Tabata, chipper, intervalos) — sem subir cargas. Os Treinos A, B e C ficam guardados nas semanas 1–4 (bloco 1). Sauna e banho de gelo no fim são opcionais e ficam de fora dos 40 minutos.</p>
-    </aside>`;
-    }
-    const sug = suggestedStrengthTabs(state.week);
-    const labels = { a: "Treino A", b: "Treino B", c: "Treino C" };
-    const pair = sug.map((t) => labels[t]).join(" e ");
-    const reserve = ["a", "b", "c"].filter((t) => !sug.includes(t));
-    const reserveTxt = reserve.length ? ` O ${reserve.map((t) => labels[t]).join(" e o ")} fica de reserva, se faltares a um deles.` : "";
-    if (state.week === "4") {
-      return `<aside class="callout info" id="week-objective">
-      <p class="lead">Objetivo desta semana: perda de gordura — cardio, HIIT e circuitos</p>
-      <p class="week-progress" id="week-progress"><strong>Esta semana:</strong> ${esc(weekProgressText(state.week))}</p>
-      <p>O foco passou a ser perder gordura, não subir cargas. Os WOD da zona de cross estão no separador Cross: circuitos só com air bike, remo, SkiErg, trenó, pneus, kettlebell, wall ball, caixa e cordas — sem máquinas (essas ficam nos Treinos A, B e C). Esta semana prefere ${esc(pair)};${reserveTxt} Mantém 1–2 aulas de boxe, quando a aula calhar. Se quiseres, experimenta também uma aula de cycling na TTF, num dia de folga ou em vez do treino de reserva. Sauna e banho de gelo no fim são opcionais e ficam de fora dos 40 minutos.</p>
-    </aside>`;
-    }
-    return `<aside class="callout info" id="week-objective">
-      <p class="lead">Objetivo: 2 musculação + 1–2 boxe, sem dias fixos</p>
-      <p class="week-progress" id="week-progress"><strong>Esta semana:</strong> ${esc(weekProgressText(state.week))}</p>
-      <p>Quando tiveres cerca de 40 minutos, faz um treino de força: começa pelos intervalos no tapete e segue o circuito. O alvo da semana é duas sessões (esta semana, prefere ${esc(pair)}) e uma ou duas aulas de boxe na TTF Maia, quando a aula calhar.${reserveTxt} Não há dias nem horas marcados.</p>
-    </aside>`;
+    const xmas = state.week === "8" ? " · mínimo de Natal: 2" : "";
+    return `<p class="week-progress week-strip" id="week-progress"><strong>Semana ${esc(state.week)}</strong> · ${esc(weekProgressText(state.week))}${esc(xmas)}</p>`;
   }
+
 
   function sessionCards() {
     const cat = activeCatalog();
@@ -3875,24 +3892,27 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     const hint = due
       ? "Pesa-te de manhã, em jejum, e anota o peso (e a cintura, se quiseres). Leva 10 segundos."
       : "Podes registar a qualquer momento. A pesagem de referência é à segunda-feira de manhã.";
-    root.innerHTML = `<aside class="callout ${due ? "warn" : "info"}" id="weigh-panel">
-      <p class="lead">${esc(lead)}</p>
-      <p>${esc(lastLine)}</p>
-      <p>${esc(hint)}</p>
-      <form id="quick-weigh-form" class="progress-form" action="#">
-        <label class="field">Data
-          <input id="qw-date" type="date" required value="${esc(today)}">
-        </label>
-        <label class="field">Peso (kg)
-          <input id="qw-weight" type="text" inputmode="decimal" required placeholder="ex.: 94,5" autocomplete="off">
-        </label>
-        <label class="field">Cintura (cm, opcional)
-          <input id="qw-waist" type="text" inputmode="decimal" placeholder="ex.: 96" autocomplete="off">
-        </label>
-        <button type="submit" class="btn" id="qw-save">Guardar pesagem</button>
-      </form>
-      <p><a href="#progresso">Ver o histórico completo</a></p>
+    const lastShort = last
+      ? `${fmtNum(last.weight_kg != null ? Number(last.weight_kg) : null, 1)} kg`
+      : "sem registo";
+    const form = `<form id="quick-weigh-form" class="weigh-row" action="#">
+        <input id="qw-date" type="date" required value="${esc(today)}" aria-label="Data da pesagem">
+        <input id="qw-weight" type="text" inputmode="decimal" required placeholder="Peso kg" aria-label="Peso em kg" autocomplete="off">
+        <input id="qw-waist" type="text" inputmode="decimal" placeholder="Cintura cm" aria-label="Cintura em cm (opcional)" autocomplete="off">
+        <button type="submit" class="btn" id="qw-save">Guardar</button>
+      </form>`;
+    if (due) {
+      root.innerHTML = `<aside class="weigh-strip due" id="weigh-panel">
+      <p class="weigh-line"><strong>⚖️ ${esc(monday ? "Segunda: dia de pesagem" : "Pesagem por fazer")}</strong> <span>· último: ${esc(lastShort)}</span></p>
+      ${form}
     </aside>`;
+    } else {
+      root.innerHTML = `<details class="weigh-strip" id="weigh-panel">
+      <summary>⚖️ Peso: ${esc(lastShort)}${hasToday ? " · registado hoje" : ""}</summary>
+      ${form}
+      <p class="weigh-more"><a href="#progresso">Histórico completo</a></p>
+    </details>`;
+    }
   }
 
   function renderProgress() {
@@ -4200,7 +4220,6 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     const meta = planMeta();
     const ownVariant = WEEK_VARIANTS[state.week];
     if (tab === "cross" && isBlock2(state.week)) {
-      const cfg = BLOCK2[state.week];
       const slot = crossSlot();
       const w = block2Wod();
       const buttons = ["1", "2"].map((s) => {
@@ -4213,26 +4232,15 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       const steps = (w.steps || []).length
         ? `<ol class="protocol">${w.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : "";
       const scaling = w.scaling ? `<p><strong>Adaptações:</strong> ${esc(w.scaling)}</p>` : "";
-      const kept = w.legacy
-        ? `<p>${esc(CROSS_WODS["1"].blurb)}</p>${getFinishedSession(state.week, "cross1") ? "<p><em>Esta sessão já foi terminada por ti a 9 dez e fica como estava.</em></p>" : ""}`
-        : "";
-      return `
-        <div class="seg" role="tablist" aria-label="Sessão Cross da semana">${buttons}</div>
-        <aside class="callout info">
-          <p class="lead">Semana ${esc(state.week)} · sessão ${slot}: ${esc(w.name)}</p>
-          <p><strong>Formato:</strong> ${esc(w.format)}</p>
-          ${kept}
-          ${steps}
-          ${block2GoalHtml()}
-          ${scaling}
+      const kept = w.legacy ? `<p>${esc(CROSS_WODS["1"].blurb)}</p>` : "";
+      const details = `${kept}${steps}${block2GoalHtml()}${scaling}
           <p><strong>Tapete:</strong> ${esc(run.main.name)} — ${esc(run.main.dose)}. Alternativa: o mesmo relógio no SkiErg ou na air bike.</p>
-          <p>Depois do tapete, 2–3 min a preparar os postos (experimenta 1–2 reps leves de cada) e, no fim do WOD, 2–3 min de caminhada fácil ou alongamentos. Só zona de cross: sem prensa, remada ou outras máquinas. Cargas leves, sem metas de aumento de carga. Anota o resultado no último cartão e toca em «Terminar treino».</p>
-        </aside>
-        <dl class="props">
-          <div><dt>Onde</dt><dd>Zona de cross da TTF (relva, cardio e funcional)</dd></div>
-          <div><dt>Duração</dt><dd>cerca de 40 min (12–15 min no tapete + WOD de ~15–20 min + preparação e volta à calma)</dd></div>
-          <div><dt>Formato</dt><dd>${esc(w.format)}</dd></div>
-        </dl>`;
+          <p>Depois do tapete, 2–3 min a preparar os postos; no fim do WOD, 2–3 min de volta à calma. Só zona de cross, sem máquinas. Cargas leves.</p>`;
+      return `
+        <details class="mini-details">
+          <summary>ℹ️ Detalhes do WOD</summary>
+          <div class="mini-body">${details}</div>
+        </details>`;
     }
     if (tab === "cross") {
       const id = crossWodId();
@@ -4243,7 +4251,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
         return `<button type="button" data-cross-wod="${w}" aria-pressed="${pressed}">${esc(item.label)}</button>`;
       }).join("");
       return `
-        <aside class="callout info">
+        <details class="mini-details"><summary>ℹ️ Detalhes do WOD</summary><div class="mini-body"><aside class="callout info">
           <p class="lead">${esc(wod.lead)}</p>
           <p>${esc(wod.blurb)}</p>
           <p>Começa pelos 12–15 min de intervalos no tapete (1 min a 12 km/h / 1 min a 6,5 km/h). Depois o circuito, só na zona de cross: sem prensa, remada na máquina, chest press ou outras máquinas — essas ficam nos Treinos A, B e C. O WOD dura cerca de 20 minutos; o relógio do circuito começa depois do tapete. Cargas leves. No fim, anota as voltas e o tempo e toca em «Terminar treino».</p>
@@ -4252,7 +4260,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
           <div><dt>Onde</dt><dd>Zona de cross da TTF (relva, cardio e funcional)</dd></div>
           <div><dt>Duração</dt><dd>12–15 min no tapete + AMRAP de ~20 min</dd></div>
           <div><dt>Estrutura</dt><dd>5 postos, tantas voltas quanto conseguires</dd></div>
-        </dl>
+        </dl></div></details>
         <div class="seg" role="tablist" aria-label="Escolher WOD de cross">
           ${buttons}
         </div>`;
@@ -4578,6 +4586,13 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     return `<div class="frames${many}">${inner}</div>`;
   }
 
+  function cueHtml(selected, protoHtml) {
+    const cue = String((selected && selected.cue) || "").trim();
+    if (!cue) return "";
+    if (cue.length <= 170 && !protoHtml) return `<p class="cue">${esc(cue)}</p>`;
+    return `<details class="mini-details cue-details"><summary>ℹ️ Dicas</summary><p class="cue">${esc(cue)}</p></details>`;
+  }
+
   function cardHtml(card) {
     const hasAlt = Boolean(card.alt);
     const side = sideOf(card);
@@ -4613,7 +4628,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
         </div>
         ${framesHtml(selected)}
         ${protoHtml}
-        <p class="cue">${esc(selected.cue)}</p>
+        ${cueHtml(selected, protoHtml)}
         ${logHtml(card, side)}
       </article>`;
   }
@@ -4668,6 +4683,23 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       ${notes.length ? "<ul>" + notes.map((n) => `<li>${esc(n)}</li>`).join("") + "</ul>" : ""}`;
   }
 
+  function crossSlotSegHtml() {
+    if (!(state.tab === "cross" && isBlock2(state.week))) return "";
+    const slot = crossSlot();
+    const buttons = ["1", "2"].map((s) => {
+      const done = getFinishedSession(state.week, "cross" + s) ? " ✓" : "";
+      const key = `${state.week}-${s}`;
+      const label = (state.week === "5" && s === "1") ? "WOD 1 (AMRAP)" : (BLOCK2_WODS[key] ? BLOCK2_WODS[key].button : "");
+      return `<button type="button" data-cross-slot="${s}" aria-pressed="${s === slot ? "true" : "false"}">Sessão ${s} · ${esc(label)}${done}</button>`;
+    }).join("");
+    const w = block2Wod();
+    const head = w ? `<div class="wod-head">
+      <p class="wod-name">${esc(w.name)}</p>
+      <p class="wod-format">${esc(w.format)}</p>
+    </div>` : "";
+    return `<div class="seg slot-seg" role="tablist" aria-label="Sessão Cross da semana">${buttons}</div>${head}`;
+  }
+
   function renderSession() {
     const root = document.getElementById("session-root");
     if (!root) return;
@@ -4680,20 +4712,34 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       : "";
     root.innerHTML = `
       ${weekObjectiveHtml()}
+      ${crossSlotSegHtml()}
       <div class="btn-row" id="session-bar">
         <p class="counter" id="session-counter">Checklist desta sessão: ${n} de ${total} feitos · semana ${esc(state.week)}${optionalTotal ? " · o ombro/core é opcional e não conta para este total" : ""}</p>
         ${reset}
       </div>
-      ${sessionMetaHtml()}
       <div class="cards">
         ${cards.map(cardHtml).join("")}
       </div>
+      <details class="mini-details session-details">
+        <summary>ℹ️ Detalhes da sessão</summary>
+        <div class="mini-body">${sessionMetaHtml()}
       ${["a","b","c","cross","stretch"].includes(state.tab) ? `<aside class="callout neutral" id="recovery-note">
         <p class="lead">Recuperação (opcional)</p>
         <p>Se quiseres, no fim da sessão podes usar a sauna ou o banho de gelo da TTF. Não é obrigatório e não entra nos 40 minutos. Vai com calma, sobretudo se o treino tiver sido puxado.</p>
       </aside>` : ""}
+        </div>
+      </details>
       ${FINISH_TABS.includes(state.tab) ? finishSessionHtml() : ""}`;
     renderToolbar();
+    scrollActiveWeekIntoView();
+  }
+
+  function scrollActiveWeekIntoView() {
+    const btn = document.querySelector(`.toolbar [data-week="${state.week}"]`);
+    if (!btn || !btn.parentElement) return;
+    const seg = btn.parentElement;
+    const left = btn.offsetLeft - (seg.clientWidth - btn.offsetWidth) / 2;
+    seg.scrollLeft = Math.max(0, left);
   }
 
   function sessionLabel(tab) {
@@ -5490,7 +5536,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   if (installHint && isStandalone) installHint.hidden = true;
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js?v=13", { scope: "./" }).catch((err) => console.warn("SW", err));
+    navigator.serviceWorker.register("./sw.js?v=14", { scope: "./" }).catch((err) => console.warn("SW", err));
   }
 
   window.__treino = { supabase, onSignedIn, generatePlan, isMarioEmail, marioProfilePayload, translateAuthError, signUpViaFunction, getState: () => state, BOXE_CARDS };
