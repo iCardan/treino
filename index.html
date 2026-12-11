@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ttf-build v14 2026-12-10 compact -->
+<!-- ttf-build v15 2026-12-11 maquinas -->
 <html lang="pt-PT">
 <head>
   <base href="/treino/">
@@ -836,6 +836,7 @@ button.btn.linkish {
           <button type="button" data-tab="b" aria-pressed="false">Treino B</button>
           <button type="button" data-tab="c" aria-pressed="false">Treino C</button>
           <button type="button" data-tab="cross" aria-pressed="false">Cross</button>
+          <button type="button" data-tab="maq" aria-pressed="false" hidden>Máquinas</button>
           <button type="button" data-tab="boxe" aria-pressed="false">Boxe</button>
           <button type="button" data-tab="d" aria-pressed="false">Dia D (opcional)</button>
           <button type="button" data-tab="stretch" aria-pressed="false">Alongamentos</button>
@@ -1212,8 +1213,8 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   <script>
 (() => {
   const WEEKS = ["1", "2", "3", "4", "5", "6", "7", "8"];
-  const TABS = ["warmup", "a", "b", "c", "cross", "boxe", "d", "stretch"];
-  const FINISH_TABS = ["a", "b", "c", "cross"];
+  const TABS = ["warmup", "a", "b", "c", "cross", "maq", "boxe", "d", "stretch"];
+  const FINISH_TABS = ["a", "b", "c", "cross", "maq"];
   const SESSION_KEYS = ["a", "b", "c", "cross", "cross1", "cross2"];
   const BLOCK2_WEEKS = ["5", "6", "7", "8"];
   const MAIN_VOLUME = new Set([
@@ -2530,12 +2531,14 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     if (LOG_IDS.has(id)) return true;
     const cross = allCrossCards().find((c) => c && c.id === id);
     if (cross && cross.log) return true;
+    const maq = MAQ_CARDS.find((c) => c && c.id === id);
+    if (maq && maq.log) return true;
     const cat = activeCatalog();
     return Object.values(cat).some((list) => (list || []).some((c) => c && c.id === id && c.log));
   }
 
   function availableTabs() {
-    if (usesDefaultPlan() && isBlock2(state.week)) return ["cross", "boxe", "stretch"];
+    if (usesDefaultPlan() && isBlock2(state.week)) return ["cross", "maq", "boxe", "stretch"];
     const meta = planMeta();
     const tabs = ["warmup", "a"];
     const days = meta && !usesDefaultPlan() ? Number(meta.daysPerWeek) || 3 : 4;
@@ -3379,6 +3382,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   function isBlock2(week) { return BLOCK2_WEEKS.includes(week == null ? state.week : week); }
   function crossSlot() { return state.crossSlot === "2" ? "2" : "1"; }
   function curSession() {
+    if (state.tab === "maq") return "a";
     return state.tab === "cross" && isBlock2(state.week) ? "cross" + crossSlot() : state.tab;
   }
 
@@ -3570,6 +3574,8 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     if (fromCat) return fromCat;
     const fromCross = allCrossCards().find((c) => c && c.id === id);
     if (fromCross) return fromCross;
+    const fromMaq = MAQ_CARDS.find((c) => c && c.id === id);
+    if (fromMaq) return fromMaq;
     return BOXE_CARDS.find((c) => c && c.id === id) || null;
   }
 
@@ -3635,7 +3641,8 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       const n = crossFinishedCount(week);
       const boxe = boxeLoggedCount(week);
       const min = week === "8" ? " (mínimo de Natal: 2)" : "";
-      return `${n} de 2 sessões Cross feitas${min} · ${boxe} de 1 aula de boxe`;
+      const maq = getFinishedSession(week, "a") ? " · Máquinas feito" : "";
+      return `${n} de 2 sessões Cross feitas${min} · ${boxe} de 1 aula de boxe${maq}`;
     }
     const done = finishedStrengthSessions(week);
     const labels = { a: "A", b: "B", c: "C" };
@@ -3655,6 +3662,166 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   }
 
 
+
+  /* ---------- Máquinas (bloco 2, semanas 5–8): sessão guardada como session 'a' ---------- */
+  const MAQ_CARDS = [
+    {
+      id: "mq-run",
+      title: "Tapete · 20 min",
+      log: true,
+      logKind: "run",
+      sets: 1,
+      main: {
+        name: "Tapete 20 min: 2' caminhada + 8 × (1' a 12 km/h / 1' a 6,5 km/h) + 2' caminhada",
+        dose: "20 minutos no tapete",
+        cue: "2 min a caminhar a 6,5 km/h, depois 8 rondas de 1 min a 12 km/h e 1 min a 6,5 km/h, e no fim 2 min de caminhada fácil. No registo: velocidade da corrida (km/h) e minutos totais (20).",
+        protocol: [
+          "0–2 min: caminhada a 6,5 km/h.",
+          "8 × (1 min a 12 km/h / 1 min a 6,5 km/h) = 16 min.",
+          "Últimos 2 min: caminhada fácil."
+        ]
+      },
+      alt: {
+        name: "O mesmo relógio no SkiErg ou na air bike",
+        dose: "20 minutos no SkiErg ou na air bike",
+        cue: "Mesma estrutura de 20 minutos: 2 min fácil, 8 × (1 min mais forte / 1 min fácil), 2 min fácil.",
+        gif: "ski-erg"
+      }
+    },
+    {
+      id: "mq-legpress",
+      title: "Superset 1 · Prensa de pernas",
+      log: true,
+      sets: 3,
+      circuit: true,
+      main: {
+        name: "Prensa de pernas, 15 reps (carga leve)",
+        dose: "Superset 1 com a puxada · 3 rondas · 15 reps · 45 s de descanso entre rondas",
+        cue: "Carga leve, 15 reps controladas. Faz a prensa e passa já à puxada; no fim da ronda descansa 45 s.",
+        gif: "leg-press"
+      },
+      alt: {
+        name: "Agachamento goblet, 15 reps",
+        dose: "Superset 1 · 3 rondas · 15 reps",
+        cue: "Haltere junto ao peito, desce com o tronco direito.",
+        gif: "goblet"
+      }
+    },
+    {
+      id: "mq-pulldown",
+      title: "Superset 1 · Puxada ao peito",
+      log: true,
+      sets: 3,
+      circuit: true,
+      main: {
+        name: "Puxada ao peito na polia, 15 reps (carga leve)",
+        dose: "Superset 1 com a prensa · 3 rondas · 15 reps",
+        cue: "Peito alto, puxa a barra até à parte alta do peito, sem balançar o tronco.",
+        gif: "lat-pulldown"
+      },
+      alt: {
+        name: "Puxada alta na máquina de discos, 15 reps",
+        dose: "Superset 1 · 3 rondas · 15 reps",
+        cue: "Mesmo movimento na máquina de discos, se a polia estiver ocupada.",
+        gif: "lever-high-row"
+      }
+    },
+    {
+      id: "mq-chest",
+      title: "Superset 2 · Chest press",
+      log: true,
+      sets: 3,
+      circuit: true,
+      main: {
+        name: "Chest press na máquina, 15 reps (carga leve)",
+        dose: "Superset 2 com a remada · 3 rondas · 15 reps · 45 s de descanso entre rondas",
+        cue: "Pegas à altura do peito, empurra sem subir os ombros. Depois passa à remada.",
+        gif: "chest-machine"
+      },
+      alt: {
+        name: "Supino com halteres, 15 reps",
+        dose: "Superset 2 · 3 rondas · 15 reps",
+        cue: "Halteres leves, desce com controlo.",
+        gif: "db-press"
+      }
+    },
+    {
+      id: "mq-row",
+      title: "Superset 2 · Remada sentado",
+      log: true,
+      sets: 3,
+      circuit: true,
+      main: {
+        name: "Remada sentado na máquina, 15 reps (carga leve)",
+        dose: "Superset 2 com o chest press · 3 rondas · 15 reps",
+        cue: "Puxa os cotovelos para trás, aperta as omoplatas, sem balançar.",
+        gif: "seated-row-machine"
+      },
+      alt: {
+        name: "Remada sentado na polia, 15 reps",
+        dose: "Superset 2 · 3 rondas · 15 reps",
+        cue: "Mesmo movimento na polia.",
+        gif: "seated-cable-row"
+      }
+    },
+    {
+      id: "mq-shoulder",
+      title: "Superset 3 · Desenvolvimento de ombros",
+      log: true,
+      sets: 3,
+      circuit: true,
+      main: {
+        name: "Desenvolvimento na máquina, 15 reps (carga leve)",
+        dose: "Superset 3 com o leg curl · 3 rondas · 15 reps · 45 s de descanso entre rondas",
+        cue: "Empurra para cima sem arquear as costas. Depois passa ao leg curl.",
+        gif: "lever-shoulder-press"
+      },
+      alt: {
+        name: "Desenvolvimento com halteres, 15 reps",
+        dose: "Superset 3 · 3 rondas · 15 reps",
+        cue: "Halteres leves, sentado com as costas apoiadas.",
+        gif: "db-shoulder-press"
+      }
+    },
+    {
+      id: "mq-legcurl",
+      title: "Superset 3 · Leg curl",
+      log: true,
+      sets: 3,
+      circuit: true,
+      main: {
+        name: "Leg curl (flexão de pernas) na máquina, 15 reps (carga leve)",
+        dose: "Superset 3 com o desenvolvimento · 3 rondas · 15 reps",
+        cue: "Dobra os joelhos com controlo e volta devagar. Anca encostada ao apoio.",
+        gif: "leg-curl"
+      },
+      alt: {
+        name: "Peso morto romeno com halteres, 15 reps",
+        dose: "Superset 3 · 3 rondas · 15 reps",
+        cue: "Anca para trás, costas neutras, halteres leves.",
+        gif: "db-rdl"
+      }
+    },
+    {
+      id: "mq-core",
+      title: "Core · Prancha + abdominais",
+      log: true,
+      sets: 3,
+      main: {
+        name: "3 × (30 s prancha + 15 abdominais)",
+        dose: "3 rondas · 30 s de prancha + 15 abdominais",
+        cue: "Prancha com o corpo em linha, sem deixar cair a anca; depois 15 abdominais controlados.",
+        gif: "plank"
+      },
+      alt: {
+        name: "3 × (30 s prancha lateral + 15 abdominais inversos)",
+        dose: "3 rondas",
+        cue: "Prancha lateral (troca de lado a cada ronda) e abdominais inversos.",
+        gif: "side-plank"
+      }
+    }
+  ];
+
   function sessionCards() {
     const cat = activeCatalog();
     const tab = state.tab;
@@ -3664,6 +3831,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
     if (tab === "c") return cat.treinoC || [];
     if (tab === "boxe") return BOXE_CARDS;
     if (tab === "cross") return crossSessionCards();
+    if (tab === "maq") return MAQ_CARDS;
     if (tab === "d") return state.dayD === "z2" ? (cat.diaDZ2 || []) : (cat.diaDMetcon || []);
     return cat.alongamentos || [];
   }
@@ -4650,6 +4818,11 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       const tab = btn.getAttribute("data-tab");
       btn.hidden = tab && !tabs.includes(tab);
       btn.setAttribute("aria-pressed", tab === state.tab ? "true" : "false");
+      if (tab === "maq") {
+        const fin = Boolean(getFinishedSession(state.week, "a"));
+        btn.classList.toggle("finished", fin);
+        if (fin) btn.setAttribute("title", "Sessão terminada"); else btn.removeAttribute("title");
+      }
       if (tab === "a" || tab === "b" || tab === "c" || tab === "cross") {
         const b2 = tab === "cross" && isBlock2(state.week);
         const finished = b2 ? crossFinishedCount(state.week) === 2 : Boolean(getFinishedSession(state.week, tab));
@@ -4723,7 +4896,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
       <details class="mini-details session-details">
         <summary>ℹ️ Detalhes da sessão</summary>
         <div class="mini-body">${sessionMetaHtml()}
-      ${["a","b","c","cross","stretch"].includes(state.tab) ? `<aside class="callout neutral" id="recovery-note">
+      ${["a","b","c","cross","maq","stretch"].includes(state.tab) ? `<aside class="callout neutral" id="recovery-note">
         <p class="lead">Recuperação (opcional)</p>
         <p>Se quiseres, no fim da sessão podes usar a sauna ou o banho de gelo da TTF. Não é obrigatório e não entra nos 40 minutos. Vai com calma, sobretudo se o treino tiver sido puxado.</p>
       </aside>` : ""}
@@ -4743,6 +4916,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   }
 
   function sessionLabel(tab) {
+    if (tab === "a" && isBlock2(state.week)) return "treino de Máquinas";
     return { a: "Treino A", b: "Treino B", c: "Treino C", cross: "Treino Cross", cross1: "Treino Cross (sessão 1)", cross2: "Treino Cross (sessão 2)" }[tab] || "treino";
   }
 
@@ -5536,7 +5710,7 @@ if (typeof module !== "undefined") module.exports = { generatePlan };
   if (installHint && isStandalone) installHint.hidden = true;
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js?v=14", { scope: "./" }).catch((err) => console.warn("SW", err));
+    navigator.serviceWorker.register("./sw.js?v=15", { scope: "./" }).catch((err) => console.warn("SW", err));
   }
 
   window.__treino = { supabase, onSignedIn, generatePlan, isMarioEmail, marioProfilePayload, translateAuthError, signUpViaFunction, getState: () => state, BOXE_CARDS };
